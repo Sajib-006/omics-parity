@@ -18,6 +18,8 @@ def pilot(ver, test, rules, ids, extra=''):
     h = (R / f'docs/FREEZE_{ver}_pilot.hash').read_text().split()[0]; c = next(l.split()[0] for l in glog if f'{ver} pilot result' in l)
     return [ver, test, f'Stopped by its rules ({rules}){extra}', ids, f'RESULT_{ver}_pilot.md', f'freeze sha256 {h}; result commit {c}']
 rows = [x for x in rows if x[0] not in ('v225', 'v227') and not x[1].startswith('Three early biology')]   # added below, also when the ledger already has them
+for x in rows:
+    if x[1].startswith('All-patient training'): x[2] = 'No gain for LE, ENET, L2C and XGB; mRNA-only gained a little (ratio 1.011, interval 1.001 to 1.024)'
 i = next(k for k, x in enumerate(rows) if x[0] == 'v213') + 1
 rows.insert(i, ['v213', 'Three early biology checks (glioma, CPTAC-3 endometrial, MSKCC prostate)', 'Glioma and endometrial checks passed. Prostate check failed: AUROC 0.90 (bar 0.95), ERG-high group 39.3% (bar 40 to 60%)', 'none', 'BIO_FINDINGS_v212.md', 'none'])
 i = next(k for k, x in enumerate(rows) if x[0] == 'v223') + 1

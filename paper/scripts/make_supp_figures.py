@@ -174,8 +174,8 @@ def s9():
     for grp, col in [('G-CIMP-like', BLUE), ('CIMP-low', ORANGE)]:
         z = km[km.group == grp]; n0 = int(z.at_risk.iloc[0]); k.step(z.time_days / 365.25, z.surv, where='post', color=col, label=f'{grp} (n at start {n0})')
     k.set_xlabel('Years'); k.set_ylabel('Progression-free survival'); k.set_ylim(0, 1.02); k.legend(frameon=False, loc='lower left'); title(k, 'IDH-mutant glioma by methylation group'); letter(k, 'c')
-    s = ax[1, 1]; r = s6_; s.scatter(r['index'], r.gain_LE / r.gain_multi_mean, s=8, c=[PURPLE if f else BLUE for f in r.circular], lw=0, alpha=0.85)
-    s.set_xlabel('Silencing index of the class'); s.set_ylabel('Late fusion / mean of other rows'); title(s, f'Silencing index, {len(r)} tasks (pink: circular)'); letter(s, 'd', dx=-0.22)
+    s = ax[1, 1]; r = s6_; s.scatter(r['index'], r.gain_LE, s=8, c=[PURPLE if f else BLUE for f in r.circular], lw=0, alpha=0.85)
+    s.set_xlabel('Silencing index of the class'); s.set_ylabel('Late fusion / mRNA-only, macro-F1'); title(s, f'Silencing index, {len(r)} tasks (pink: circular)'); letter(s, 'd', dx=-0.22)
     save(fig, 'figS9')
     return len(c), int(c.flag.sum()), len(q), len(r)
 

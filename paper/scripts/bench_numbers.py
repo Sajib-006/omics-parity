@@ -370,6 +370,16 @@ _bv = R / 'artifacts/bench_v213/bioval'; _bl, _bm, _bp = [json.load(open(_bv / f
 M.update(FirstLggWt=g(100 * _bl['A1_pancan_subtype']['CIMP-low_share_IDHwt'], 0), FirstLggMut=g(100 * _bl['A1_pancan_subtype']['G-CIMP-like_share_IDHmut'], 0), FirstLggCodel=g(100 * _bl['A2_codel']['share_in_Gcimp_like'], 0),
          FirstMsiShare=g(100 * _bm['share_beta_gt_0.3']['MSI'], 0), FirstMssShare=g(100 * _bm['share_beta_gt_0.3']['other'], 0),
          FirstErgAuc=g(_bp['ERG_FUSION_ACGH']['AUC'], 2), FirstErgHigh=g(100 * _bp['ERG_high_share_kmeans2'], 1), FoldsKidney=int(A2.set_index('task').loc['kipan', 'n_folds']))
+# folds in which MMDynamics diverged (numbers/mmdynamics_diverged.csv, made by export_mmdynamics_diverged.py)
+_mm = pd.read_csv(R / 'paper/numbers/mmdynamics_diverged.csv').set_index('task'); assert list(_mm.index) == ['f_sarc_hist', 'f_sarc_tp53']
+for k, t in dict(Hist='f_sarc_hist', Tp='f_sarc_tp53').items(): M.update({f'Div{k}Bad': int(_mm.diverged[t]), f'Div{k}Ok': int(_mm.folds[t] - _mm.diverged[t]), f'Div{k}Folds': int(_mm.folds[t]), f'Div{k}Fin': g(_mm.f1_finite[t]), f'Div{k}All': g(_mm.f1_all[t]), f'Div{k}Low': g(_mm.f1_diverged[t])})
+_reg = pd.read_csv(R / 'artifacts/stats_v218/a3_row_metrics.csv'); _reg = _reg[_reg.row.isin(MAIN)]; _reg = _reg.assign(regret=_reg.groupby('task').f1_macro.transform('max') - _reg.f1_macro); _reg = _reg[_reg.row == 'mmdynamics']
+assert abs(_reg.regret.mean() - rg.loc['mmdynamics', 'mean_regret']) < 1e-9
+M['RegMmdNoSarc'] = g(_reg[~_reg.task.isin(_mm.index)].regret.mean(), 4)
+# joint loss of methylation and miRNA, loose tie rule of the earlier transfer check, leukocyte reading
+_ms = pd.read_csv(R / 'figures/v222/missing_panelA_share_kept_per_task.csv'); M['KeptLeJoint'] = g(_ms[(_ms.row == 'late_equal') & (_ms['mode'] == 'drop') & (_ms.cond == 'drop_meth_mirna')].share_kept.mean())
+M['LooseGap'] = re.search(r'mean absolute gap outside ([0-9.]+) \(MRNA higher\)', (R / 'docs/RESULT_v220_transfer.md').read_text()).group(1)
+_lk = re.search(r'\| B3c \|.*?Spearman ([0-9.]+), p ([0-9.]+) over (\d+) tasks', (R / 'docs/RESULT_bio_v216.md').read_text()); M.update(LeukRho=_lk.group(1), LeukP=_lk.group(2), LeukN=_lk.group(3))
 print('3 percent margin p: cluster', _p3, 'plain', _p3plain)
 # mutation labels among the outside driver tasks (docs/transfer_v222/tasklist_v222.json)
 _TL = json.load(open(R / 'docs/transfer_v222/tasklist_v222.json'))['tasks']

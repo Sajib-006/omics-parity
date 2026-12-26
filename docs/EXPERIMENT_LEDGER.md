@@ -31,7 +31,7 @@ ledger entries. Plan and freeze commits are listed with dates in `GIT_LOG.txt`.
 | v221 | Second planted-signal simulation | Stopped before any fit | E42, E43, E44 | RESULT_v221_A4b.md | 2a5183e |
 | v222 | Learning curves, 18 tasks | Not settled | E45, E46, E47, E61 | RESULT_v222_curves.md | none |
 | v222 | Missing omics at test time, 63 tasks | Positive control passed | E48, E61 | RESULT_v222_missing.md | none |
-| v222 | All-patient training, 10 tasks | Does not help | E49, E61 | RESULT_v222_curves.md | none |
+| v222 | All-patient training, 10 tasks | No gain for LE, ENET, L2C and XGB; mRNA-only gained a little (ratio 1.011, interval 1.001 to 1.024) | E49, E61 | RESULT_v222_curves.md | none |
 | v222 | DIABLO, 42 tasks | Adds nothing | E59, E60, E61 | RESULT_v222_diablo.md | none |
 | v222 | Outside equivalence test, 30 tasks | Equivalent | E51, E52, E53, E54, E55, E56, E57, E58 | RESULT_v222_outside.md | e709cf6b603b1d047904d194c421a242f9690f925f5d2ad4e98393d5c7a36197 |
 | v222 | Runtime and memory, 3 tasks | Descriptive, no bar | E50, E61 | RESULT_v222_runtime.md | none |
