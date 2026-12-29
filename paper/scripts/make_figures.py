@@ -50,7 +50,7 @@ def fig1():
     box(ax, 0.43, 0.04, 0.54, 0.22, '9 mRNA-only tasks, 5 cohorts\nGSE39582, ACRG, METABRIC, CGGA, CPTAC-2', '#fbe5d6', ORANGE)
     for y in (0.74, 0.44, 0.15): ax.add_patch(FancyArrowPatch((0.34, y), (0.42, y), arrowstyle='-|>', mutation_scale=7, lw=0.7, color='#555'))
     ax = fig.add_subplot(gs[1]); ax.axis('off'); ax.set_xlim(0, 1); ax.set_ylim(0, 1); letter(ax, 'b', 0, 1.0); title(ax, 'Study protocol')
-    st = [('Held-out\ntasks', 'v208\ncommit 7f7cd88'), ('Mechanism\npanel', 'v217\ncommit 457d569'), ('Outside\ncheck', 'v220\nplan 78ece9c'), ('Training size,\nmissing omics,\nDIABLO', 'v222\ncommit 5337e36'), ('Outside\nequivalence test', 'v222\ncommit 9f4e947'), ('Readability\ntest', 'v228\ncommit d8fe09f')]
+    st = [('Held-out\ntasks', 'v208\ncommit d43ad8c'), ('Mechanism\npanel', 'v217\ncommit 457d569'), ('Outside\ncheck', 'v220\nplan 78ece9c'), ('Training size,\nmissing omics,\nDIABLO', 'v222\ncommit 5337e36'), ('Outside\nequivalence test', 'v222\ncommit 9f4e947'), ('Readability\ntest', 'v228\ncommit d8fe09f')]
     for i, (a, b) in enumerate(st):
         x = 0.01 + i * 0.167; box(ax, x, 0.42, 0.138, 0.4, a, '#eef5ea', GREEN); ax.text(x + 0.069, 0.22, 'freeze ' + b, ha='center', va='center', fontsize=6, color='#333')
         if i < 5: ax.add_patch(FancyArrowPatch((x + 0.143, 0.62), (x + 0.165, 0.62), arrowstyle='-|>', mutation_scale=7, lw=0.7, color='#555'))

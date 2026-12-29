@@ -140,22 +140,22 @@
    "task": "f_blca_tp53",
    "n_methods": 9,
    "n_tumors": 402,
-   "n_shared": 35,
+   "n_shared": 34,
    "table": [
     [
-     28,
+     27,
      7
     ],
     [
-     159,
+     160,
      208
     ]
    ],
    "status": "tested",
-   "odds_ratio": 5.232704402515723,
-   "p": 2.977978894175197e-05,
-   "flag_rate_shared": 0.8,
-   "flag_rate_other": 0.4332425068119891,
+   "odds_ratio": 5.014285714285714,
+   "p": 5.486292318547288e-05,
+   "flag_rate_shared": 0.7941176470588235,
+   "flag_rate_other": 0.43478260869565216,
    "pass_task": true
   },
   {
@@ -294,44 +294,44 @@
    "task": "f_sarc_hist",
    "n_methods": 9,
    "n_tumors": 230,
-   "n_shared": 34,
+   "n_shared": 33,
    "table": [
     [
-     30,
+     29,
      4
     ],
     [
-     55,
+     56,
      141
     ]
    ],
    "status": "tested",
-   "odds_ratio": 19.227272727272727,
-   "p": 3.004619136060903e-11,
-   "flag_rate_shared": 0.8823529411764706,
-   "flag_rate_other": 0.28061224489795916,
+   "odds_ratio": 18.254464285714285,
+   "p": 9.35113359387808e-11,
+   "flag_rate_shared": 0.8787878787878788,
+   "flag_rate_other": 0.28426395939086296,
    "pass_task": true
   },
   {
    "task": "f_sarc_tp53",
    "n_methods": 9,
    "n_tumors": 231,
-   "n_shared": 37,
+   "n_shared": 39,
    "table": [
     [
-     36,
-     1
+     37,
+     2
     ],
     [
-     62,
-     132
+     61,
+     131
     ]
    ],
    "status": "tested",
-   "odds_ratio": 76.64516129032258,
-   "p": 1.107010680158635e-14,
-   "flag_rate_shared": 0.972972972972973,
-   "flag_rate_other": 0.31958762886597936,
+   "odds_ratio": 39.72950819672131,
+   "p": 4.9033533952699605e-14,
+   "flag_rate_shared": 0.9487179487179487,
+   "flag_rate_other": 0.3177083333333333,
    "pass_task": true
   },
   {
@@ -360,22 +360,22 @@
    "task": "f_thca_hist",
    "n_methods": 9,
    "n_tumors": 489,
-   "n_shared": 62,
+   "n_shared": 63,
    "table": [
     [
-     44,
+     45,
      18
     ],
     [
-     223,
+     222,
      204
     ]
    ],
    "status": "tested",
-   "odds_ratio": 2.2361733931240657,
-   "p": 0.006156758082230507,
-   "flag_rate_shared": 0.7096774193548387,
-   "flag_rate_other": 0.522248243559719,
+   "odds_ratio": 2.2972972972972974,
+   "p": 0.004292992756202477,
+   "flag_rate_shared": 0.7142857142857143,
+   "flag_rate_other": 0.5211267605633803,
    "pass_task": true
   },
   {

@@ -1,10 +1,12 @@
 # F result (fresh benchmark, 11 cohorts, scored once on 2026-11-05)
 
+> Note, 2026-12-29: the MMDynamics rows (19 TCGA tasks) and two MOGONET rows were corrected after a scaling error in our own code. No verdict changed. The values below are the first scoring. Corrected values: docs/RESULT_scalefix_v208.md and artifacts/stats_v218/.
+
 Source: artifacts/bench_v208/F_score.log and F_result.json (server), commits 02c463b (record before scoring) and a2f5bfd (crash fix).
 Protocol: docs/FREEZE_v208.md. Folds 0 to 9, bagged test predictions, macro-F1. Gain = method minus tuned late fusion (LE). Regret = best single row (hindsight) minus method.
 
 ## Verdict for the frozen ensemble P3-X: fails all three keep rules
-- F-K1 safety: fail. Gains per set: -0.036, +0.012, -0.018, +0.003, +0.005, +0.007, -0.019, -0.004, +0.036, -0.004, -0.019. Three sets fall more than 0.015 below LE.
+- F-K1 safety: fail. Gains per set: -0.036, +0.012, -0.018, +0.003, +0.005, +0.007, -0.019, -0.004, +0.036, -0.004, -0.019. Four sets fall more than 0.015 below LE (an earlier version of this file said three; corrected 2026-12-29, the verdict is the same).
 - F-K2 regret: fail. Median regret 0.023 (rule 0.010); worst 0.051.
 - F-K3 gain: fail. Mean gain -0.003, Wilcoxon p 0.71 (cancer level p 0.78).
 - Per FREEZE_v208: K1 fails, so this is a negative result for the ensemble. F is used up for combiner tuning.

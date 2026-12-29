@@ -33,11 +33,11 @@ Ratio of the deep row F1 to the best tuned simple row (inner-CV pick), mean over
 
 | Row | 10% | 25% | 50% | 75% | 100% |
 |---|---|---|---|---|---|
-| MMDynamics | 0.936 | 0.949 | 0.975 | 0.974 | 0.979 |
+| MMDynamics | 0.975 | 0.956 | 0.965 | 0.975 | 0.978 |
 | TabPFN-Wide | 0.932 | 0.951 | 0.935 | 0.944 | 0.961 |
 | CMGL | 0.874 | 0.917 | 0.919 | 0.942 | 0.953 |
 
-Sentence for the paper: "At 10 percent of the training data the deep models kept 0.87 to 0.94 of the best tuned simple model's score, against 0.95 to 0.98 at full size." No pass bar. All deep cells ran on one card type (falcon A30).
+Sentence for the paper: "At 10 percent of the training data the deep models kept 0.87 to 0.98 of the best tuned simple model's score, against 0.95 to 0.98 at full size." No pass bar. CMGL and TabPFN-Wide ran on falcon A30 cards. The MMDynamics row was corrected on 2026-12-29 after a scaling error (docs/RESULT_scalefix_v208.md) and ran on A30 cards (kipan, lgg) and V100 cards (ucec, f_blca_tp53).
 
 ## C5 by mechanism class (ratio MRNA / LE, descriptive)
 

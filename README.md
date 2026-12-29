@@ -80,7 +80,7 @@ in `docs/` gives the exact settings.
 | Step | Scripts |
 |---|---|
 | Design sets | `download_bench_v192.sh`, `build_bench_v192.py`, `build_brca_tcga_v197.py`, `build_dose_v215.py` |
-| Simple and deep rows | `run_simple_baselines_v193.py`, `run_deep_baselines_v193.py`, `pilot_harness_v204.py` (mRNA-only row) |
+| Simple and deep rows | `run_simple_baselines_v193.py`, `run_deep_baselines_v193.py` (CMGL, TabPFN-Wide), `deep_scalefix_v208.py` (MMDynamics, MOGONET), `pilot_harness_v204.py` (mRNA-only row) |
 | Held-out tasks | `build_fresh_v208.py`, `fresh_chain_v208.sh`, `expert_cache_v208.py`, `combiners_v208.py` |
 | Mechanism panels | `build_mech_v214.py`, `check_labels_v217*.py`, `fill_v217*.py`, `build_mech_v217.py`, `map_v217.py`, `mech_score_v217.py` |
 | Noise test | `stats_v218.py`, `fig_stats_v218.py` |
@@ -93,6 +93,17 @@ in `docs/` gives the exact settings.
 
 The `*.slurm` files show how the jobs were submitted. Set your own account name
 (`YOUR_ACCOUNT`) before use.
+
+### Corrected scaling step
+
+The min-max scaling in `run_deep_baselines_v193.py` divides by a value near zero
+when a feature is constant in the training rows. This gave non-finite or very
+large inputs to MMDynamics and MOGONET. Use `deep_scalefix_v208.py`, which fixes
+this step. The scores in `artifacts/bench_v193/deep/` are the corrected ones, and
+the first scores are kept in `artifacts/bench_v193/deep_before_scalefix/`. The
+rule and the result are in `docs/FREEZE_v208_ADDENDUM2_scaling_fix.md` and
+`docs/RESULT_scalefix_v208.md`. The rows of the stopped ensemble in
+`artifacts/bench_v208/` still use the first scaling step.
 
 ### Paths and freeze files
 

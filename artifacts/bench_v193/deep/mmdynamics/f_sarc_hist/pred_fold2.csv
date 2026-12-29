@@ -1,47 +1,47 @@
 p_Dedifferentiated liposarcoma,p_Leiomyosarcoma (LMS),p_Myxofibrosarcoma,p_UPS,dataset,fold,method,idx,truth
-,,,,f_sarc_hist,2,mmdynamics,3,Dedifferentiated liposarcoma
-,,,,f_sarc_hist,2,mmdynamics,5,Leiomyosarcoma (LMS)
-,,,,f_sarc_hist,2,mmdynamics,16,Leiomyosarcoma (LMS)
-,,,,f_sarc_hist,2,mmdynamics,24,Dedifferentiated liposarcoma
-,,,,f_sarc_hist,2,mmdynamics,28,Dedifferentiated liposarcoma
-,,,,f_sarc_hist,2,mmdynamics,30,Dedifferentiated liposarcoma
-,,,,f_sarc_hist,2,mmdynamics,43,Dedifferentiated liposarcoma
-,,,,f_sarc_hist,2,mmdynamics,50,Leiomyosarcoma (LMS)
-,,,,f_sarc_hist,2,mmdynamics,52,Leiomyosarcoma (LMS)
-,,,,f_sarc_hist,2,mmdynamics,54,Leiomyosarcoma (LMS)
-,,,,f_sarc_hist,2,mmdynamics,57,Leiomyosarcoma (LMS)
-,,,,f_sarc_hist,2,mmdynamics,61,Leiomyosarcoma (LMS)
-,,,,f_sarc_hist,2,mmdynamics,62,Leiomyosarcoma (LMS)
-,,,,f_sarc_hist,2,mmdynamics,68,Leiomyosarcoma (LMS)
-,,,,f_sarc_hist,2,mmdynamics,71,Dedifferentiated liposarcoma
-,,,,f_sarc_hist,2,mmdynamics,73,Dedifferentiated liposarcoma
-,,,,f_sarc_hist,2,mmdynamics,74,Myxofibrosarcoma
-,,,,f_sarc_hist,2,mmdynamics,91,Myxofibrosarcoma
-,,,,f_sarc_hist,2,mmdynamics,99,UPS
-,,,,f_sarc_hist,2,mmdynamics,112,Dedifferentiated liposarcoma
-,,,,f_sarc_hist,2,mmdynamics,116,UPS
-,,,,f_sarc_hist,2,mmdynamics,122,UPS
-,,,,f_sarc_hist,2,mmdynamics,124,Myxofibrosarcoma
-,,,,f_sarc_hist,2,mmdynamics,126,Dedifferentiated liposarcoma
-,,,,f_sarc_hist,2,mmdynamics,131,Leiomyosarcoma (LMS)
-,,,,f_sarc_hist,2,mmdynamics,133,Leiomyosarcoma (LMS)
-,,,,f_sarc_hist,2,mmdynamics,134,UPS
-,,,,f_sarc_hist,2,mmdynamics,136,Leiomyosarcoma (LMS)
-,,,,f_sarc_hist,2,mmdynamics,141,Leiomyosarcoma (LMS)
-,,,,f_sarc_hist,2,mmdynamics,142,Leiomyosarcoma (LMS)
-,,,,f_sarc_hist,2,mmdynamics,150,UPS
-,,,,f_sarc_hist,2,mmdynamics,151,Dedifferentiated liposarcoma
-,,,,f_sarc_hist,2,mmdynamics,161,Leiomyosarcoma (LMS)
-,,,,f_sarc_hist,2,mmdynamics,170,Leiomyosarcoma (LMS)
-,,,,f_sarc_hist,2,mmdynamics,173,Leiomyosarcoma (LMS)
-,,,,f_sarc_hist,2,mmdynamics,183,Dedifferentiated liposarcoma
-,,,,f_sarc_hist,2,mmdynamics,186,Leiomyosarcoma (LMS)
-,,,,f_sarc_hist,2,mmdynamics,195,Leiomyosarcoma (LMS)
-,,,,f_sarc_hist,2,mmdynamics,203,UPS
-,,,,f_sarc_hist,2,mmdynamics,205,UPS
-,,,,f_sarc_hist,2,mmdynamics,208,Dedifferentiated liposarcoma
-,,,,f_sarc_hist,2,mmdynamics,214,UPS
-,,,,f_sarc_hist,2,mmdynamics,217,Myxofibrosarcoma
-,,,,f_sarc_hist,2,mmdynamics,222,UPS
-,,,,f_sarc_hist,2,mmdynamics,225,Myxofibrosarcoma
-,,,,f_sarc_hist,2,mmdynamics,229,UPS
+0.9627578,0.0047568786,0.019135173,0.013350134,f_sarc_hist,2,mmdynamics,3,Dedifferentiated liposarcoma
+0.0006594965,0.99883515,0.00029165263,0.0002137746,f_sarc_hist,2,mmdynamics,5,Leiomyosarcoma (LMS)
+0.004372594,0.99079376,0.0018696706,0.0029640503,f_sarc_hist,2,mmdynamics,16,Leiomyosarcoma (LMS)
+0.3873542,0.080273084,0.32672337,0.20564933,f_sarc_hist,2,mmdynamics,24,Dedifferentiated liposarcoma
+0.99407697,0.0012882211,0.0016444143,0.0029903615,f_sarc_hist,2,mmdynamics,28,Dedifferentiated liposarcoma
+0.50943017,0.06981112,0.30036542,0.12039334,f_sarc_hist,2,mmdynamics,30,Dedifferentiated liposarcoma
+0.8495605,0.022111125,0.1043066,0.024021741,f_sarc_hist,2,mmdynamics,43,Dedifferentiated liposarcoma
+0.00028213713,0.9984384,0.00017536379,0.001104048,f_sarc_hist,2,mmdynamics,50,Leiomyosarcoma (LMS)
+0.007453255,0.9758799,6.0163966e-05,0.016606623,f_sarc_hist,2,mmdynamics,52,Leiomyosarcoma (LMS)
+0.00016967313,0.9996234,8.669147e-05,0.00012022817,f_sarc_hist,2,mmdynamics,54,Leiomyosarcoma (LMS)
+0.0027304245,0.99528027,0.0014104906,0.0005788857,f_sarc_hist,2,mmdynamics,57,Leiomyosarcoma (LMS)
+0.0003871894,0.99937636,0.000115693976,0.00012078012,f_sarc_hist,2,mmdynamics,61,Leiomyosarcoma (LMS)
+0.0006389065,0.9988863,0.00022798016,0.0002468408,f_sarc_hist,2,mmdynamics,62,Leiomyosarcoma (LMS)
+0.00017891101,0.99964905,4.1302817e-05,0.00013067332,f_sarc_hist,2,mmdynamics,68,Leiomyosarcoma (LMS)
+0.9696825,0.0028008472,0.018002596,0.0095140515,f_sarc_hist,2,mmdynamics,71,Dedifferentiated liposarcoma
+0.97270447,0.014980281,0.007976365,0.004338927,f_sarc_hist,2,mmdynamics,73,Dedifferentiated liposarcoma
+0.032329988,0.07331931,0.09929851,0.79505223,f_sarc_hist,2,mmdynamics,74,Myxofibrosarcoma
+0.049468283,0.009043284,0.033384237,0.9081042,f_sarc_hist,2,mmdynamics,91,Myxofibrosarcoma
+0.07095696,0.068620734,0.4570442,0.40337807,f_sarc_hist,2,mmdynamics,99,UPS
+0.91792005,0.06462986,0.002861732,0.014588272,f_sarc_hist,2,mmdynamics,112,Dedifferentiated liposarcoma
+0.022180064,0.07980463,0.01271228,0.885303,f_sarc_hist,2,mmdynamics,116,UPS
+0.017185984,0.06826845,0.2592205,0.65532506,f_sarc_hist,2,mmdynamics,122,UPS
+0.18099658,0.6895103,0.011348771,0.11814437,f_sarc_hist,2,mmdynamics,124,Myxofibrosarcoma
+0.9954289,0.00019005168,0.0030106844,0.0013703395,f_sarc_hist,2,mmdynamics,126,Dedifferentiated liposarcoma
+0.003560393,0.99515593,0.0006469106,0.00063680706,f_sarc_hist,2,mmdynamics,131,Leiomyosarcoma (LMS)
+0.026563905,0.96899176,0.0014324163,0.0030119848,f_sarc_hist,2,mmdynamics,133,Leiomyosarcoma (LMS)
+0.00410766,0.010979116,0.0060947263,0.9788184,f_sarc_hist,2,mmdynamics,134,UPS
+0.0012637787,0.99750715,0.00039920717,0.0008298559,f_sarc_hist,2,mmdynamics,136,Leiomyosarcoma (LMS)
+0.000289267,0.9994666,6.507759e-05,0.00017904186,f_sarc_hist,2,mmdynamics,141,Leiomyosarcoma (LMS)
+0.00042277988,0.9990884,0.0001306653,0.00035808957,f_sarc_hist,2,mmdynamics,142,Leiomyosarcoma (LMS)
+0.020072559,0.0047246395,0.7496523,0.22555044,f_sarc_hist,2,mmdynamics,150,UPS
+0.9921015,0.0023344397,0.0035858445,0.001978172,f_sarc_hist,2,mmdynamics,151,Dedifferentiated liposarcoma
+0.014826996,0.9216614,0.0039556436,0.05955598,f_sarc_hist,2,mmdynamics,161,Leiomyosarcoma (LMS)
+0.022922775,0.59979707,0.018705834,0.3585743,f_sarc_hist,2,mmdynamics,170,Leiomyosarcoma (LMS)
+0.03460515,0.8957296,0.0020206464,0.06764453,f_sarc_hist,2,mmdynamics,173,Leiomyosarcoma (LMS)
+0.011043163,0.98591983,0.0018323874,0.0012046695,f_sarc_hist,2,mmdynamics,183,Dedifferentiated liposarcoma
+0.001520991,0.99773717,0.0003260089,0.0004157668,f_sarc_hist,2,mmdynamics,186,Leiomyosarcoma (LMS)
+0.008636181,0.61812925,0.015692439,0.35754216,f_sarc_hist,2,mmdynamics,195,Leiomyosarcoma (LMS)
+0.24058037,0.4950001,0.13912486,0.12529461,f_sarc_hist,2,mmdynamics,203,UPS
+0.04353624,0.4405934,0.021632442,0.4942379,f_sarc_hist,2,mmdynamics,205,UPS
+0.8919161,0.07926157,0.010911832,0.01791057,f_sarc_hist,2,mmdynamics,208,Dedifferentiated liposarcoma
+0.029514676,0.5150437,0.027165998,0.42827564,f_sarc_hist,2,mmdynamics,214,UPS
+0.003736286,0.017612774,0.012250559,0.96640044,f_sarc_hist,2,mmdynamics,217,Myxofibrosarcoma
+0.009556411,0.11106548,0.031911146,0.847467,f_sarc_hist,2,mmdynamics,222,UPS
+0.109972626,0.07458923,0.21692361,0.59851456,f_sarc_hist,2,mmdynamics,225,Myxofibrosarcoma
+0.00612847,0.3520003,0.009958603,0.63191265,f_sarc_hist,2,mmdynamics,229,UPS

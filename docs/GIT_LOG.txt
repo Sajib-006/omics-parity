@@ -1,3 +1,9 @@
+9d818aa  2026-12-29T17:33:39-05:00  B4 scored again with the corrected deep rows: 25 of 29 as before
+aeffe27  2026-12-29T17:29:50-05:00  v218 tables with the corrected deep rows
+fd474aa  2026-12-29T17:29:22-05:00  v208 scaling fix result: corrected MMDynamics and MOGONET rows, no verdict changed; ledger E110
+17864b6  2026-12-29T06:00:49-05:00  v208 addendum 2: scaling bug in deep rows, fix and rerun rule fixed before any corrected score
+e6f793c  2026-12-25T12:44:19-05:00  Post hoc AUROC reading of the v222 outside equivalence test (descriptive, after review)
+b239ea1  2026-12-25T11:40:14-05:00  Add dated correction of dropped-cohort counts in the v222 outside result
 4b68b4a  2026-12-24T03:19:18-05:00  v228 result: readable frontier, pair B tie at 4,000 patients; all gates pass; figures and ledger rows E108, E109
 053d0b4  2026-12-24T02:14:54-05:00  v228 GPU queue check block for the resubmit
 f53317b  2026-12-22T00:21:48-05:00  v228 GPU queue check block

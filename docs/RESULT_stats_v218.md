@@ -1,5 +1,7 @@
 # v218 result: noise test and secondary metrics from stored predictions
 
+> Note, 2026-12-29: the MMDynamics rows (19 TCGA tasks) and two MOGONET rows were corrected after a scaling error in our own code. No verdict changed. The values below are the first scoring. Corrected values: docs/RESULT_scalefix_v208.md and artifacts/stats_v218/.
+
 Pre-registration: docs/PREREG_stats_v218.md (committed before any number). Script: scripts/stats_v218.py. No model was refit. Tables: artifacts/stats_v218/. Figures: figures/stats_v218/.
 Rows per task: 7 to 10 stored rows (29 on f_* tasks with the cached experts). LE is the stored late_equal row. On f_* tasks this LE differs a little from the P0 row of the v208 F result, so f_* gaps here can be smaller than the regret numbers in F_RESULT_v208.md. Gap values are raw macro-F1 differences between the best row and LE (best row is picked in hindsight, so every gap is at least 0).
 

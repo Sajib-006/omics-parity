@@ -12,3 +12,5 @@ What was read to find them: stderr logs (tracebacks), `ls` and file sizes, file 
 Rule for item 3, written before the rerun: it replaces only non-finite rows; finite predictions are never altered; the number of replaced rows is reported in the F result.
 Code commit for the fixes: recorded in the server git log (message starts "v208 crash fixes").
 The chain script prints "chain done" even when a step fails; completeness is judged by file counts (10 cache folds per set), not by that line.
+
+Correction, 2026-12-29: the cause given in item 3 (training diverged) was wrong. The input was not finite because of our own scaling step. See FREEZE_v208_ADDENDUM2_scaling_fix.md.

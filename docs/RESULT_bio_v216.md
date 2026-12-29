@@ -1,5 +1,7 @@
 # Result bio v216: biology analyses B1 to B6
 
+> Note, 2026-12-29: B4 was scored again with corrected MMDynamics rows (docs/RESULT_scalefix_v208.md). It still passes on 25 of 29 testable tasks. The B4 values below are the first scoring.
+
 Pass bars are frozen in `PREREG_bio_v216.md` (commits 50cfe00, b4b5121, ca963a9). No bar was changed. Raw files: `artifacts/bio_v216/` on Deepmed2 (copy in `artifacts_v216/`). Figures: `figures/bio_v216/`. Code: `scripts_v216/`.
 
 ## Final summary, all tests B1 to B6 (round 2 complete)

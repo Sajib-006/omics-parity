@@ -1,6 +1,6 @@
 SCAN REPORT, version 1.0
 
-Files scanned: 3307 (before this report was added).
+Files scanned: 3700 (before this report was added).
 
 Checks over all file contents:
   API keys, access tokens, private keys: none found
@@ -12,7 +12,7 @@ Checks over all file contents:
   Journal or conference names: none found
 
 Changes made to the released copies:
-  45 files had absolute paths, host or account names, or a target journal name
+  47 files had absolute paths, host or account names, or a target journal name
   replaced. See PATH_CHANGES.csv. docs/GIT_LOG.txt had two commit subjects edited
   to remove journal names.
 
@@ -80,5 +80,8 @@ Left out on purpose:
   per-patient ROSMAP predictions.
 
 Still in the release:
-  public patient identifiers, class labels and predictions for TCGA and outside
-  cohorts, and single-gene values in some figure source files.
+  public patient identifiers, class labels and predictions for the TCGA tasks.
+  Some figure source files (figures/bio_v216, poster/figs_v2/data) hold public
+  patient identifiers, labels and the values of single genes, proteins or
+  methylation sites from the public TCGA, CPTAC and GEO cohorts. Per-patient
+  predictions of the outside tests are not in the release.
