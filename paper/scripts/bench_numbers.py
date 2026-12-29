@@ -382,6 +382,16 @@ for k, t in dict(Hist='f_sarc_hist', Tp='f_sarc_tp53').items(): r_ = _sf.loc[('m
 _ot = _sf.drop([('mmdynamics', 'f_sarc_hist'), ('mmdynamics', 'f_sarc_tp53')]); assert _ot.nonfinite_folds_before.sum() == 0
 _nm = pd.read_csv(R / 'docs/scalefix_v208/a2_group_without_ensemble_mm.csv').set_index('group'); assert _nm.loc['heldout', 'within_noise'] == 1
 M.update(FixMmdN=int((_sf.index.get_level_values(0) == 'mmdynamics').sum()), FixOtherN=len(_ot), FixOtherMax=g((_ot.f1_corrected - _ot.f1_before).abs().max()), FixNoMmP=g(_nm.loc['heldout', 'null_p'], 2))
+# items of the seventh review: Holm over the five training sizes, centred noise test, TCGA tie without labels defined on an input omic, ensemble member on sarcoma TP53
+def _holm(p):
+    p = np.asarray(p, float); o = np.argsort(p); a = np.empty(len(p)); run = 0
+    for r, i in enumerate(o): run = max(run, (len(p) - r) * p[i]); a[i] = min(1, run)
+    return a
+assert abs(tb['size'].iloc[2] - 0.5) < 1e-9; _h1 = _holm(tb.p); _h2 = _holm([CV['c3_int'][str(s_)]['p'] for s_ in tb['size']]); M.update(SizeHolmC=g(_h1[2], 2), IntHolmC=g(_h2[2], 2))
+assert (_h1[[3, 4]] < 0.05).all() and (_h2[[3, 4]] < 0.05).all()
+_cn = pd.read_csv(R / 'docs/scalefix_v208/null_centred_groups.csv').set_index('group').rename(index={'heldout': 'held'}); M.update(CenHoldNull=g(_cn.null_mean_gap['held']), CenHoldP=g(_cn.null_p['held'], 2), CenDesP=pp(_cn.null_p['design']), CenPanP=pp(_cn.null_p['panel']))
+_circ = ['m_hnsc_meth', 'm_lihc_meth', 'm_pcpg_meth', 'm_thca_meth', 'm_thca_mrna', 'hnsc', 'brca', 'brca_tcga']; _nc = mm_[~mm_.task.isin(_circ)]; assert len(mm_) - len(_nc) == len(_circ)
+M.update(TcgaCircN=len(_circ), TcgaNcN=len(_nc), TcgaNcRatio=g(_nc.ratio.mean()), TcgaNcSE=g(_nc.ratio.sem()), EnsTpBad=word(int(_sf.loc[('mmdynamics', 'f_sarc_tp53')].nonfinite_folds_before)))
 # joint loss of methylation and miRNA, loose tie rule of the earlier transfer check, leukocyte reading
 _ms = pd.read_csv(R / 'figures/v222/missing_panelA_share_kept_per_task.csv'); M['KeptLeJoint'] = g(_ms[(_ms.row == 'late_equal') & (_ms['mode'] == 'drop') & (_ms.cond == 'drop_meth_mirna')].share_kept.mean())
 M['LooseGap'] = re.search(r'mean absolute gap outside ([0-9.]+) \(MRNA higher\)', (R / 'docs/RESULT_v220_transfer.md').read_text()).group(1)

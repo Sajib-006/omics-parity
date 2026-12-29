@@ -1,6 +1,6 @@
 SCAN REPORT, version 1.0
 
-Files scanned: 3700 (before this report was added).
+Files scanned: 3702 (before this report was added).
 
 Checks over all file contents:
   API keys, access tokens, private keys: none found

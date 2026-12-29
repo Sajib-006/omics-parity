@@ -101,3 +101,9 @@ Non-finite probabilities (reported as is, metric left empty for those rows): | r
 - Most single winners are not separable from LE on 10 folds (39 of 42 tasks have Holm p above 0.05), but LE is best on only 4 of 42, so no fixed row wins every cancer under any reading.
 - Other metrics agree on the macro-F1 order only in part: median tau is 0.83 for balanced accuracy, 0.51 for AUROC, 0.49 for AUPRC, 0.20 for log-loss and 0.05 for ECE. The same top row appears in about 0.26 to 0.41 of tasks, so "best classifier" depends on the metric.
 - Limits: 10 folds from 2 repeats for most tasks, repeats share patients, hindsight best row is a biased pick.
+
+## Check added after review (2026-12-29, post hoc)
+
+The noise test permutes the row labels within each fold, so real differences between rows stay in its null and widen it. `scripts/null_centred_v218.py`
+first shifts every row to the mean of LE on the task and then permutes in the same way (corrected deep rows). Held-out: null mean 0.030, p 0.85, still
+within noise. Design and panel: p below 0.0001. No reading changes. Table: docs/scalefix_v208/null_centred_groups.csv.

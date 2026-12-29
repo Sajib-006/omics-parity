@@ -42,19 +42,19 @@ def fig1():
         ax.text(x + w / 2, y + h / 2, txt, ha='center', va='center', fontsize=fs, fontweight='bold' if bold else 'normal', linespacing=1.25)
     ax = fig.add_subplot(gs[0]); ax.axis('off'); ax.set_xlim(0, 1); ax.set_ylim(0, 1); letter(ax, 'a', 0, 1.0); title(ax, 'Tasks and cohorts')
     ax.text(0.17, 0.93, 'TCGA and ROSMAP tasks (training and test)', ha='center', fontweight='bold'); ax.text(0.72, 0.93, 'Cohorts outside TCGA (scored once)', ha='center', fontweight='bold')
-    box(ax, 0.01, 0.62, 0.32, 0.24, '42 benchmark tasks\n16 design, 11 held-out, 15 panel', '#dbe9f5', BLUE)
+    box(ax, 0.01, 0.62, 0.32, 0.24, '30 task sets rebuilt in TCGA\nsame labels as the 30 outside tasks', '#dbe9f5', BLUE)
     box(ax, 0.01, 0.33, 0.32, 0.22, '23 new panel tasks\nclass map fixed before they were built', '#dbe9f5', BLUE)
-    box(ax, 0.01, 0.04, 0.32, 0.22, '30 task sets rebuilt in TCGA\nsame labels as the 30 outside tasks', '#dbe9f5', BLUE)
+    box(ax, 0.01, 0.04, 0.32, 0.22, '42 benchmark tasks\n16 design, 11 held-out, 15 panel', '#dbe9f5', BLUE)
     box(ax, 0.43, 0.62, 0.54, 0.24, '30 tasks, 7 CPTAC-3 cohorts (primary test)\n' + ', '.join(f'{k.replace("cptac3_", "").upper()} {v}' for k, v in sorted(FN['cohort_counts'].items())), '#fbe5d6', ORANGE)
     box(ax, 0.43, 0.33, 0.54, 0.22, '10 earlier tasks, 4 CPTAC-3 cohorts\nHNSC, PAAD, STAD, UCEC (class rule transfer check)', '#fbe5d6', ORANGE)
     box(ax, 0.43, 0.04, 0.54, 0.22, '9 mRNA-only tasks, 5 cohorts\nGSE39582, ACRG, METABRIC, CGGA, CPTAC-2', '#fbe5d6', ORANGE)
-    for y in (0.74, 0.44, 0.15): ax.add_patch(FancyArrowPatch((0.34, y), (0.42, y), arrowstyle='-|>', mutation_scale=7, lw=0.7, color='#555'))
+    for y in (0.74, 0.44): ax.add_patch(FancyArrowPatch((0.34, y), (0.42, y), arrowstyle='-|>', mutation_scale=7, lw=0.7, color='#555'))
     ax = fig.add_subplot(gs[1]); ax.axis('off'); ax.set_xlim(0, 1); ax.set_ylim(0, 1); letter(ax, 'b', 0, 1.0); title(ax, 'Study protocol')
     st = [('Held-out\ntasks', 'v208\ncommit d43ad8c'), ('Mechanism\npanel', 'v217\ncommit 457d569'), ('Outside\ncheck', 'v220\nplan 78ece9c'), ('Training size,\nmissing omics,\nDIABLO', 'v222\ncommit 5337e36'), ('Outside\nequivalence test', 'v222\ncommit 9f4e947'), ('Readability\ntest', 'v228\ncommit d8fe09f')]
     for i, (a, b) in enumerate(st):
         x = 0.01 + i * 0.167; box(ax, x, 0.42, 0.138, 0.4, a, '#eef5ea', GREEN); ax.text(x + 0.069, 0.22, 'freeze ' + b, ha='center', va='center', fontsize=6, color='#333')
         if i < 5: ax.add_patch(FancyArrowPatch((x + 0.143, 0.62), (x + 0.165, 0.62), arrowstyle='-|>', mutation_scale=7, lw=0.7, color='#555'))
-    ax.text(0.5, 0.02, 'In every stage the plan, the task list and the pass bars were committed first. Each test was scored in one run.', ha='center', fontsize=6.5, color='#333')
+    ax.text(0.5, -0.02, 'In every stage the plan, the task list and the pass bars were committed first. Each test was scored in one run\n(MMDynamics and MOGONET scores were corrected later, see Methods).', ha='center', va='center', fontsize=6.5, color='#333')
     ax = fig.add_subplot(gs[2]); ax.axis('off'); ax.set_xlim(0, 1); ax.set_ylim(0, 1); letter(ax, 'c', 0, 1.0); title(ax, 'Classifiers')
     simple = ['Late fusion\n(LE)', 'Stacked\nlate fusion', 'L2 logistic\n(L2C)', 'Elastic net\n(ENET)', 'XGBoost\n(XGB)', 'RBF SVM', 'mRNA-only\n(MRNA)']
     deep = ['MMDynamics', 'MOGONET', 'CMGL', 'TabPFN-Wide']
@@ -112,12 +112,18 @@ def fig2():
     save(fig, 'fig2')
 
 # ------------------------------------------------------------------ Fig 3 sizes and missing omics
+def holm(p):
+    p = np.asarray(p, float); o = np.argsort(p); a = np.empty(len(p)); run = 0
+    for r, i in enumerate(o): run = max(run, (len(p) - r) * p[i]); a[i] = min(1, run)
+    return a
+
+
 def fig3():
     fig = plt.figure(figsize=(W, 5.6)); gs = fig.add_gridspec(2, 2, hspace=0.5, wspace=0.42)
     t = pd.read_csv(F / 'v222/curves_panelA_tost_by_size.csv'); ax = fig.add_subplot(gs[0, 0]); letter(ax, 'a'); title(ax, 'Tie by training size')
     band(ax, True); ax.errorbar(t['size'] * 100, t.ratio, yerr=[t.ratio - t.lo90, t.hi90 - t.ratio], fmt='o-', color=BLUE, ms=3.5, capsize=2, lw=0.9)
-    for _, r in t.iterrows(): ax.text(r['size'] * 100, 1.075, 'tie' if r.p < 0.05 else 'open', ha='center', fontsize=6, color=GREEN if r.p < 0.05 else RED)
-    ax.set_xscale('log'); ax.set_xticks([10, 25, 50, 75, 100]); ax.set_xticklabels(['10', '25', '50', '75', '100']); ax.set_xlabel('Training data kept (%)'); ax.set_ylabel('Ratio (90% interval)'); ax.set_ylim(0.96, 1.09); ax.text(0.02, 0.04, 'tie: shown, open: not settled', transform=ax.transAxes, fontsize=6)
+    for _, r in t.iterrows(): ax.text(r['size'] * 100, 1.075, 'open' if r.p >= 0.05 else 'tie' if holm(t.p)[_] < 0.05 else 'tie*', ha='center', fontsize=6, color=GREEN if r.p < 0.05 else RED)
+    ax.set_xscale('log'); ax.set_xticks([10, 25, 50, 75, 100]); ax.set_xticklabels(['10', '25', '50', '75', '100']); ax.set_xlabel('Training data kept (%)'); ax.set_ylabel('Ratio (90% interval)'); ax.set_ylim(0.96, 1.09); ax.text(0.02, 0.04, 'tie: shown, open: not settled\n*: not after Holm correction', transform=ax.transAxes, fontsize=6)
     b = pd.read_csv(F / 'v222/curves_panelB_rows_vs_best_simple.csv'); dp = pd.read_csv(F / 'v222/curves_panelC_deep_vs_best_simple.csv')
     ax = fig.add_subplot(gs[0, 1]); letter(ax, 'b'); title(ax, 'Against the CV-picked simple model')
     lab = {'late_equal': 'LE', 'mrna_only_lr': 'MRNA', 'enet_concat': 'ENET', 'xgboost': 'XGB', 'l2_concat': 'L2C'}; cl = {'late_equal': BLUE, 'mrna_only_lr': ORANGE, 'enet_concat': GREEN, 'xgboost': GOLD, 'l2_concat': GREY}
