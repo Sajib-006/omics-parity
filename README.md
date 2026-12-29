@@ -1,6 +1,8 @@
-# Gene expression models are statistically equivalent to multi-omic late fusion for cancer classification across TCGA and external cohorts
+# Gene expression alone is statistically equivalent to multi-omic late fusion for molecular classification of tumors
 
-Code and result files for the paper. Version 1.0.
+OmicsParity: code and result files for the paper. Version 1.0.
+
+The project had other working names during development. They still appear in some file paths and old records.
 
 ## Contents
 
