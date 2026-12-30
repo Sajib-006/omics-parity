@@ -22,7 +22,8 @@ The project had other working names during development. They still appear in som
 The folders follow the layout of the project repository. The `vNNN` suffix in a
 file name is the internal number of the study step. For example, v217 is the
 expanded mechanism panel, v222 the outside equivalence test and the standard
-analyses, and v228 the readability test.
+analyses, v228 the readability test, and v229 the same learner with and without the
+extra omics.
 
 ## Installation
 
@@ -87,6 +88,7 @@ in `docs/` gives the exact settings.
 | Extra label check | `check_labels_v219.py`, `build_mech_v219.py`, `score_v219.py` |
 | Outside transfer of the class rule | `labels_transfer_v220.py`, `download_transfer_v220.py`, `harmonise_transfer_v220.py`, `transfer_fit_v220.py`, `score_transfer_v220.py` |
 | Outside equivalence test | `labels_tcga_v222.py`, `labels_transfer_v222.py`, `make_tasklist_v222.py`, `download_transfer_v222.py`, `build_tcga_sets_v222.py`, `harmonise_transfer_v222.py`, `transfer_fit_v222.py`, `score_transfer_v222.py` |
+| Same learner with and without the extra omics | `fit_same_learner_v229.py`, `score_same_learner_v229.py` (results in `docs/v229/`) |
 | Training size, missing omics, all patients, DIABLO, runtime | `curves_v222.py`, `missing_v222.py`, `build_allpat_v222.py`, `diablo_v222.py`, `runtime_v222.py`, `score_v222_standard.py` |
 | Biology tests | `bio_*_v212.py`, `bioval_*_v213.py`, `share_*_v217.py`, `scripts_v216/` |
 | Readability test | `labels_v227.py`, `build_cache_v227.py`, `folds_v227.py`, `planted_v227.py`, then `folds_v228.py`, `planted_v228.py`, `fit_v228.py`, `score_v228.py` |

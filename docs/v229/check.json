@@ -1,0 +1,11 @@
+{
+ "host": "fal017",
+ "device": "cuda",
+ "outside_enet_concat_max_abs_prob_diff": 0.0038369297981262207,
+ "outside_enet_concat_same_calls": 1.0,
+ "outside_xgboost_max_abs_prob_diff": 0.0,
+ "outside_xgboost_same_calls": 1.0,
+ "tcga_enet_concat_f1_diff": 0.0,
+ "tcga_xgboost_f1_diff": 0.0,
+ "pass": false
+}

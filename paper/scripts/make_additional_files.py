@@ -73,6 +73,8 @@ LAB = {'x_ucec_sub': 'genomic subtype', 'x_stad_msi': 'microsatellite instabilit
 for group, ids in [('earlier transfer check', V20['T3']), ('mRNA-only tier', V20['T1'])]:
     for k in ids: other.append([group, k, V20['S3'][k]['cohort'] if group == 'mRNA-only tier' else 'cptac3_' + k.split('_')[1], LAB[k], C20[k]['n'], cls(C20[k]['final'])])
 tasks_other = pd.DataFrame(other, columns=['group', 'task', 'cohort or cancer', 'label', 'patients', 'class sizes'])
+SL = pd.concat([pd.read_csv(R / 'docs/v229/outside.csv'), pd.read_csv(R / 'docs/v229/tcga.csv')]).rename(columns={'set': 'task_set', 'K': 'classes', 'circular': 'label_defined_on_an_input_omic'})
+SL['task_set'] = SL.task_set.map({'v222': 'outside equivalence test', 'v220': 'earlier transfer check', 'tcga': 'TCGA'})
 sheets = [
     ('tasks', 'TCGA benchmark tasks', tasks),
     ('tasks_other', 'Labels, patient counts and class sizes of the new panel, outside, earlier transfer and mRNA-only tier tasks', tasks_other),
@@ -86,6 +88,7 @@ sheets = [
     ('mean_regret', 'Mean regret and standard error by task group and row', pd.read_csv(N / 'regret_by_group_row.csv')),
     ('outside_scores', 'Outside equivalence test: scores per task and row with 95% patient-bootstrap intervals', outside),
     ('outside_ratio', 'Outside equivalence test: mRNA-only over late fusion per task with 95% intervals', pd.read_csv(R / 'figures/v222_outside/panel_a.csv')),
+    ('same_learner', 'Macro-F1 per task of the same learner on gene expression alone and on all omics (outside and TCGA tasks; descriptive)', SL),
 ]
 with pd.ExcelWriter(OUT / 'Additional_file_4.xlsx', engine='openpyxl') as w:
     pd.DataFrame([[n, t] for n, t, _ in sheets], columns=['sheet', 'content']).to_excel(w, sheet_name='index', index=False)

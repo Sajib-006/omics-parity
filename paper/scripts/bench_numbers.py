@@ -407,6 +407,24 @@ _nk = len(re.search(r'KS = \[([0-9, ]+)\]', _deep).group(1).split(','))
 _nadj = len(re.search(r'for a, k in itertools.product\(\[([0-9, ]+)\], KS\)', _deep).group(1).split(','))
 _ncm = len(re.search(r'k-nearest-neighbour search \(([0-9, ]+)\)', _deep).group(1).split(','))
 M.update(BudgetMogoWord=word(_nadj * _nk), BudgetCmglWord=word(_ncm))
+# same learner with and without the extra omics (v229, descriptive; docs/PLAN_v229_same_learner.md, scripts/score_same_learner_v229.py)
+_O = pd.read_csv(R / 'docs/v229/outside.csv'); _T9 = pd.read_csv(R / 'docs/v229/tcga.csv'); _J9 = json.load(open(R / 'docs/v229/summary_v229.json'))
+_S9 = {'outside30': _O[_O.set == 'v222'], 'outside10': _O[_O.set == 'v220'], 'outside40': _O, 'tcga41': _T9, 'tcga_noncircular': _T9[~_T9.circular]}
+_P9 = {'logistic_vs_late': ('Lr', 'MRNA against LE', 'mrna_only_lr', 'late_equal'), 'elastic_net': ('En', 'Elastic net', 'enet_mrna', 'enet_concat'), 'xgboost': ('Xg', 'XGBoost', 'xgb_mrna', 'xgboost'),
+       'l2_logistic': ('Lt', 'L2 logistic regression', 'l2_mrna', 'l2_concat'), 'cv_pick': ('Cv', 'Cross-validation pick', 'pick_mrna', 'pick_all'), 'hindsight_best': ('Hb', 'Best of four (hindsight)', 'best_mrna', 'best_all')}
+_t9 = {}
+for s_, d_ in _S9.items():
+    for k, (_, _, a_, b_) in _P9.items():
+        t_ = tost(np.log(np.maximum(d_[a_], 0.01) / np.maximum(d_[b_], 0.01)).values, d_.cohort.values); q_ = _J9[s_][k]; assert abs(t_['ratio'] - q_['ratio']) < 1e-9 and abs(t_['p'] - q_['p_tost']) < 1e-9 and abs(t_['hi'] - q_['ci90'][1]) < 1e-9; _t9[s_, k] = t_
+assert abs(_t9['outside30', 'logistic_vs_late']['ratio'] - S['primary']['ratio']) < 1e-9 and len(_S9['tcga_noncircular']) == int(M['TcgaNcN']) and len(_T9) == int(M['TcgaN'])
+for k, (c_, *_r) in _P9.items():
+    q_, t_ = _J9['outside30'][k], _t9['outside30', k]; M.update({f'Sl{c_}': g(t_['ratio']), f'Sl{c_}Lo': g(t_['lo']), f'Sl{c_}Hi': g(t_['hi']), f'Sl{c_}P': pv(q_['p_tost_holm']), f'Sl{c_}T': g(_t9['tcga41', k]['ratio']), f'Sl{c_}Nc': g(_t9['tcga_noncircular', k]['ratio'])})
+assert all(_J9['outside30'][k]['p_tost_holm'] < 0.05 for k in ('elastic_net', 'xgboost', 'hindsight_best')) and all(_J9['outside30'][k]['p_tost_holm'] > 0.05 and _t9['outside30', k]['ratio'] > 1 and _t9['outside30', k]['hi'] > 1 / 0.95 for k in ('l2_logistic', 'cv_pick'))
+assert all(q_['p_skill90_holm'] < 0.01 for q_ in _J9['outside30'].values()) and all(q_['p_tost_holm'] > 0.05 for q_ in _J9['outside10'].values()) and all(q_['p_tost_holm'] < 0.05 for q_ in _J9['outside40'].values())
+_m9 = _T9[_T9.task.isin(['m_hnsc_meth', 'm_lihc_meth', 'm_pcpg_meth', 'm_thca_meth'])]; _m9 = _m9.enet_mrna / _m9.enet_concat
+M.update(SlSkMin=g(min(q_['skill_ratio'] for q_ in _J9['outside30'].values()), 2), SlSkMax=g(max(q_['skill_ratio'] for q_ in _J9['outside30'].values()), 2), SlSkLow=g(min(q_['skill_ci90'][0] for q_ in _J9['outside30'].values()), 2), SlSkP=g(max(q_['p_skill90_holm'] for q_ in _J9['outside30'].values()), 3), SlMethLo=g(_m9.min(), 2), SlMethHi=g(_m9.max(), 2), SlMethN=word(len(_m9)))
+with open(OUT / 'same_learner_table.tex', 'w') as fh:
+    fh.write(' \\\\\n'.join(f"{n_} & {g(_J9['outside30'][k]['f1_mrna'])} & {g(_J9['outside30'][k]['f1_all'])} & {g(_t9['outside30', k]['ratio'])} ({g(_t9['outside30', k]['lo'])} to {g(_t9['outside30', k]['hi'])}) & {pv(_J9['outside30'][k]['p_tost_holm'])} & {g(_J9['outside30'][k]['skill_ratio'], 2)} ({g(_J9['outside30'][k]['skill_ci90'][0], 2)} to {g(_J9['outside30'][k]['skill_ci90'][1], 2)}) & {g(_t9['outside10', k]['ratio'])} & {g(_t9['tcga41', k]['ratio'])} & {g(_t9['tcga_noncircular', k]['ratio'])}" for k, (_, n_, *_r) in _P9.items()))
 json.dump({'inner_cv_pick': M['VInner'], 'outside_p': M['VOutP'], 'rho_mr': M['RhoMR'], 'rho_rp': M['RhoRP'], 'rho_mp': M['RhoMP'], 'well_n': M['WellN'],
            'cohort_counts': pd.Series([S['S10'][t]['cohort'] for t in tasks]).value_counts().to_dict(), 'ten_n': int(M['TenN']), 'tier_n': int(M['TierN']), 'tier_coh': int(M['TierCoh']),
            'wd_tasks': int(M['TaskDes'])}, open(OUT / 'figure_numbers.json', 'w'), indent=1)
