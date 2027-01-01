@@ -17,7 +17,7 @@ glog = (Z / 'GIT_LOG.txt').read_text().splitlines()
 def pilot(ver, test, rules, ids, extra=''):
     h = (R / f'docs/FREEZE_{ver}_pilot.hash').read_text().split()[0]; c = next(l.split()[0] for l in glog if f'{ver} pilot result' in l)
     return [ver, test, f'Stopped by its rules ({rules}){extra}', ids, f'RESULT_{ver}_pilot.md', f'freeze sha256 {h}; result commit {c}']
-rows = [x for x in rows if x[0] not in ('v225', 'v227') and not x[1].startswith('Three early biology')]   # added below, also when the ledger already has them
+rows = [x for x in rows if x[0] not in ('v225', 'v227', 'v229', 'v231') and not x[1].startswith('Three early biology')]   # added below, also when the ledger already has them
 for x in rows:
     if x[1].startswith('Six tests (B1a'): x[2] = '4 passed (B1a to B1d), 2 failed (B1e: accuracy 0.897 and balanced accuracy 0.884, bar 0.90; B1f: not testable)'
     if x[1].startswith('All-patient training'): x[2] = 'No gain for LE, ENET, L2C and XGB; mRNA-only gained a little (ratio 1.011, interval 1.001 to 1.024)'
@@ -27,6 +27,7 @@ i = next(k for k, x in enumerate(rows) if x[0] == 'v223') + 1
 rows[i:i] = [pilot('v225', 'Pilot of a protein layer test in CPTAC cohorts, 48 tasks', 'K1, K2, K4', 'E73, E74, E75, E76', ', main test not run, no claim'),
              pilot('v227', 'Pilot of the planted-signal test, 8 labels', 'K1, K2', 'E88, E89, E90, E91, E92', ', design changed before the main test (v228), no claim')]
 PL = (R / 'docs/PLAN_v231_clinical_test.sha256').read_text().split()[0]
+rows.append(['v229', 'Same learner on gene expression alone and on all omics, 30 outside and 41 TCGA tasks', 'Descriptive, plan written after the outside scores were known. Elastic net and XGBoost: equivalent outside TCGA', 'none', 'RESULT_v229_same_learner.md', 'plan commit 613bdd4, addendum b0b85d7, scoring script 9952eb1, result ec2ee8a'])
 rows.append(['v231', 'Clinical-label equivalence test, 20 tasks in 14 cohorts', 'Equivalent. 11 of 15 secondary readings equivalent, 2 not shown (grade alone, neuroblastoma stage), 2 with labels too weak to compare (extent, CPTAC stage)', 'none', 'RESULT_v231_clinical.md', f'plan sha256 {PL}; plan commit 9b1aac2, stop rules aad30b6, result 8207a1c, secondary result 2e97b06'])
 with open(OUT / 'Additional_file_1.csv', 'w', newline='') as f: csv.writer(f).writerows(rows)
 

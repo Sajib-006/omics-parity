@@ -49,7 +49,7 @@ def fig1():
     box(ax, 0.43, 0.72, 0.54, 0.175, '30 tasks, 7 CPTAC-3 cohorts (primary test)\n' + ', '.join(f'{k.replace("cptac3_", "").upper()} {v}' for k, v in sorted(FN['cohort_counts'].items())), '#fbe5d6', ORANGE)
     box(ax, 0.43, 0.49, 0.54, 0.175, '10 earlier tasks, 4 CPTAC-3 cohorts\nHNSC, PAAD, STAD, UCEC (class rule transfer check)', '#fbe5d6', ORANGE)
     box(ax, 0.43, 0.26, 0.54, 0.175, '9 mRNA-only tasks, 5 cohorts\nGSE39582, ACRG, METABRIC, CGGA, CPTAC-2', '#fbe5d6', ORANGE)
-    box(ax, 0.43, 0.03, 0.54, 0.175, f'{len(ct)} clinical-label tasks, {ct.cohort.nunique()} further cohorts\n{fc["type"]} tumor type, {fc["grade"]} grade, {fc["extent"]} extent (cross-validation in each cohort)', '#fbe5d6', ORANGE)
+    box(ax, 0.43, 0.03, 0.54, 0.175, f'{len(ct)} clinical-label tasks, {ct.cohort.nunique()} further cohorts\n{fc["type"]} type or histology, {fc["grade"]} grade, {fc["extent"]} extent (folds in each cohort)', '#fbe5d6', ORANGE)
     for y in (0.8075, 0.5775): ax.add_patch(FancyArrowPatch((0.34, y), (0.42, y), arrowstyle='-|>', mutation_scale=7, lw=0.7, color='#555'))
     ax = fig.add_subplot(gs[1]); ax.axis('off'); ax.set_xlim(0, 1); ax.set_ylim(0, 1); letter(ax, 'b', 0, 1.0); title(ax, 'Study protocol')
     st = [('Held-out\ntasks', 'v208\ncommit d43ad8c'), ('Mechanism\npanel', 'v217\ncommit 457d569'), ('Outside\ncheck', 'v220\nplan 78ece9c'), ('Training size,\nmissing omics,\nDIABLO', 'v222\ncommit 5337e36'), ('Outside\nequivalence\ntest', 'v222\ncommit 9f4e947'), ('Readability\ntest', 'v228\ncommit d8fe09f'), ('Clinical\nlabels', 'v231\nplan 9b1aac2')]
@@ -296,7 +296,7 @@ def fig_clinical():
     for v, (yy, x) in zip(y, zip(y, t.itertuples())): a.plot([x.skill_expression, x.skill_all], [yy, yy], color='#bbb', lw=1, zorder=1)
     a.scatter(t.skill_all, y, s=20, facecolor='white', edgecolor=BLUE, lw=0.9, zorder=2, label='All omics'); a.scatter(t.skill_expression, y, s=9, color=ORANGE, lw=0, zorder=3, label='Expression alone')
     a.axvline(0, color='#555', lw=0.6, ls='--'); a.set_yticks(y); a.set_yticklabels(t.cohort, fontsize=6.2)
-    for o, n in enumerate(['Tumor type', 'Grade', 'Extent']): yy = min(v for v, q in zip(y, t.o) if q == o) - 0.95; a.text(0.99, yy, n, transform=a.get_yaxis_transform(), ha='right', va='center', fontsize=6.5, fontweight='bold')
+    for o, n in enumerate(['Type or histology', 'Grade', 'Extent']): yy = min(v for v, q in zip(y, t.o) if q == o) - 0.95; a.text(0.99, yy, n, transform=a.get_yaxis_transform(), ha='right', va='center', fontsize=6.5, fontweight='bold')
     a.set_ylim(max(y) + 0.8, -0.8); a.set_xlim(-0.06, 0.78); a.set_xlabel('Macro-F1 minus chance'); a.legend(frameon=False, loc='lower right', bbox_to_anchor=(1.02, 0.0), handletextpad=0.1, fontsize=6.2)
     letter(b, 'b'); title(b, 'Share of the score above chance kept'); hi = 1.32; n = len(r); b.axvspan(0.85, 2, color='#eef5ea', zorder=0, lw=0); b.axvline(0.85, color=GREEN, lw=0.8); b.axvline(1, color='#555', lw=0.6, ls='--')
     for i, x in enumerate(r.itertuples()):

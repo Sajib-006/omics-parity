@@ -445,12 +445,20 @@ M.update(ClBar=g(_c['skill']['bar'], 2), ClMirN=word(int(_m.omics.str.contains('
          ClPl=g(_k2['ratio'], 2), ClPlHi=g(_k2['ci90'][1], 2), ClPlHalf=g(_k5['ratio'], 2), ClPlHalfLo=g(_k5['ci90'][0], 2), ClPlHalfHi=g(_k5['ci90'][1], 2), ClSd=g(_K['K1']['sd_at_120']), ClSdBar=g(_K['K1']['limit']),
          ClShufM=g(_K['K3']['shuffled_skill']['mrna'], 3).replace('-', '$-$'), ClShufA=g(_K['K3']['shuffled_skill']['all'], 3).replace('-', '$-$'), ClWellN=len(_w), ClWell=g(_ws['ratio']), ClWellLo=g(_ws['lo']), ClWellHi=g(_ws['hi']))
 _RD = [('tuned_pick', 'Pk', 'Cross-validation pick'), ('l2_vs_late', 'Lt', 'L2 against late fusion'), ('enet', 'En', 'Elastic net'), ('xgb', 'Xg', 'XGBoost'), ('l2_joined', 'Lj', 'L2 on joined features'), ('bacc', 'Ba', 'Balanced accuracy'), ('auc', 'Au', 'AUROC'),
-       ('expr_meth_only', 'Em', 'Expression and methylation only'), ('family_type', 'Ty', 'Tumor type'), ('family_grade', 'Gr', 'Grade'), ('family_extent', 'Ex', 'Extent'), ('metabric', 'Mb', 'METABRIC'), ('nbl_stage', 'Nb', 'Neuroblastoma stage'), ('cptac_stage', 'Cs', 'CPTAC stage'), ('all_pooled', 'Po', 'All sets pooled')]
+       ('expr_meth_only', 'Em', 'Expression and methylation only'), ('family_type', 'Ty', 'Type or histology'), ('family_grade', 'Gr', 'Grade'), ('family_extent', 'Ex', 'Extent'), ('metabric', 'Mb', 'METABRIC'), ('nbl_stage', 'Nb', 'Neuroblastoma stage'), ('cptac_stage', 'Cs', 'CPTAC stage'), ('all_pooled', 'Po', 'All sets pooled')]
 _R = _D['readings']; assert set(_R) == {k for k, *_x in _RD}; _nt = {'metabric': 3, 'nbl_stage': 1, 'cptac_stage': 6, 'all_pooled': _D['pooled_n'][0]}
 _VD = {'equivalent': 'equivalent', 'not shown': 'not shown', 'labels too weak to compare': 'too weak'}
 for k, c_, n_ in _RD:
     v = _R[k]; M.update({f'Cl{c_}': g(v['skill']['ratio']), f'Cl{c_}Lo': g(v['skill']['ci90'][0]), f'Cl{c_}Hi': g(v['skill']['ci90'][1]), f'Cl{c_}P': pv(v['p_holm']), f'Cl{c_}M': g(v['skill']['skill_mrna'], 2), f'Cl{c_}A': g(v['skill']['skill_all'], 2)})
 _ok = [k for k in _R if _R[k]['verdict'] == 'equivalent']; assert {k for k in _R if _R[k]['verdict'] == 'not shown'} == {'family_grade', 'nbl_stage'} and {k for k in _R if _R[k]['weak']} == {'family_extent', 'cptac_stage'}
+# skill on planted labels (same recipe, signal in methylation only or in expression only), tasks where all four learners agree, AML probes
+_pl = lambda s_: [(v['f1_mrna'] - 1 / v['K'], v['f1_all'] - 1 / v['K']) for k, v in _K['planted'].items() if k.endswith(s_)]
+_pm, _pe = np.array(_pl('__u1000_dense')), np.array(_pl('__u000_dense')); assert len(_pm) == len(_pe) == 14 and abs(_pm[:, 1].mean() - _k2['skill_all']) < 1e-9
+_PR = [('le_mrna', 'late_equal'), ('enet_mrna', 'enet_concat'), ('xgb_mrna', 'xgboost'), ('l2_mrna', 'l2_concat')]; _gt = {k: [v[b][0] - v[a][0] for a, b in _PR] for k, v in _C['tasks'].items() if k in set(_m.task)}
+_up = {k for k, v in _gt.items() if min(v) > 0}; _dn = {k for k, v in _gt.items() if max(v) < 0}; assert len(_gt) == 20
+assert _up == {'berlin_nb__extent', 'target_nbl__type', 'pbta__type', 'pbta__grade', 'target_aml__type', 'htmcp_cesc__grade'} and _dn == {'baylor_mening__grade', 'htmcp_cesc__type', 'htmcp_cesc__extent'}
+_pb = {c_: json.load(open(R / f'docs/v231/build/{c_}.json'))['omics']['meth']['features_after_rules'] for c_ in _m.task.str.split('__').str[0].unique()}
+M.update(ClPlAll=g(_pm[:, 1].mean(), 2), ClPlExAll=g(_pe[:, 1].mean(), 2), ClPlMean=g(_pm.mean(), 2), ClUpN=word(len(_up)), ClDnN=word(len(_dn)), ClAmlPr=f"{_pb['target_aml']:,}", ClOthPr=f"{min(v for k, v in _pb.items() if k != 'target_aml'):,}")
 _TI = _TT.set_index('task'); _x = lambda t, c_: g(_TI.loc[t, c_])
 M.update(ClSecN=len(_R), ClSecPass=word(len(_ok)), ClSecPmax=pv(max(_R[k]['p_holm'] for k in _ok)), ClPoN=_D['pooled_n'][0], ClPoCoh=_D['pooled_n'][1], ClNbM=_x('target_nbl__extent', 'f1_expression'), ClNbA=_x('target_nbl__extent', 'f1_all'), ClErM=_x('metabric__receptor', 'f1_expression'), ClErA=_x('metabric__receptor', 'f1_all'),
          ClPaM=_x('pbta_pa__methclass', 'f1_expression'), ClPaA=_x('pbta_pa__methclass', 'f1_all'), ClPaN=_TI.loc['pbta_pa__methclass', 'patients'], ClOvM=_x('jgog_ov__type', 'auroc_expression'), ClOvA=_x('jgog_ov__type', 'auroc_all'), ClMbPat=f"{json.load(open(R / 'docs/v231/build/metabric.json'))['patients_found']:,}")
