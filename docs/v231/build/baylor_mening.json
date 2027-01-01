@@ -1,0 +1,73 @@
+{
+ "cohort": "baylor_mening",
+ "patients_asked": 110,
+ "patients_found": 110,
+ "omics": {
+  "mrna": {
+   "file": "GSE189672_RNAseq_raw_counts.csv.gz",
+   "platform": [
+    "GPL20301"
+   ],
+   "column_from": "title yy-nn read as yy-01-0nn; rule holds on 81 methylation samples that carry both forms",
+   "unit": "counts per million, gene ids are Ensembl ids",
+   "range_counts": [
+    0.0,
+    5111220.0
+   ],
+   "rows_in_source": 19896,
+   "rows_without_gene_name": 0,
+   "rows_after_name_average": 19896,
+   "range_before_log": [
+    0.0,
+    53868.046875
+   ],
+   "log2_applied": true,
+   "features_before_rules": 19896,
+   "dropped_missing_over_20pct": 0,
+   "dropped_one_value": 25,
+   "features_after_rules": 19871,
+   "value_range": [
+    0.0,
+    15.717168807983398
+   ],
+   "share_missing": 0.0,
+   "patients_all_missing": 0,
+   "sha256_X": "eb64f422a1e0c7e25e7608319c8e32618df1eb998ac3e1137625d0bb69d5ac14",
+   "sha256_f": "30daec8254cabd77d5d0f1158b073ddbc253a12b9e925a0cc244f63e584aaa13"
+  },
+  "meth": {
+   "file": "GSE189521_series_matrix.txt.gz",
+   "platform": [
+    "GPL23976"
+   ],
+   "rows_in_source": 735443,
+   "range_source": [
+    7.38490174926194e-16,
+    0.999921977519989
+   ],
+   "features_before_rules": 735443,
+   "dropped_missing_over_20pct": 0,
+   "dropped_one_value": 0,
+   "features_after_rules": 735443,
+   "value_range": [
+    7.38490174926194e-16,
+    0.999921977519989
+   ],
+   "share_missing": 0.0,
+   "patients_all_missing": 0,
+   "sha256_X": "60d3a4b9dc91211bb9112d6e32a1bfb9fc9b0d892b89927d3811856ee647582b",
+   "sha256_f": "e3c0f20a3dc3b66c93fe1ced91aa73ff0614d3b152da72455a913d78e360a2de"
+  }
+ },
+ "labels_sha256": "2c8edd21eba9197fbfb0e581747d7422b968a3b651bcfc6b157f78ef66e66b06",
+ "meta_files_sha256": {
+  "GPL10558.txt": "d6778933fa5b2d924bc5ab23ad0936f925509fb9da1c64cc3f2830662e18395e",
+  "GPL14550.txt": "4f1655c3c43a5cca1d2e4d36541a77f3e29fcd81c7b8eacd6580de7fa4bc8967",
+  "GPL16876.txt": "68d8fbec1f69291f4f8ab6523cea02d63dd85fd6466ccd64b4c2f26c3a263ffa",
+  "GSE183647.txt": "e81edb539de557a906e9ce6ddd8775a5e634e215dae35d8b85cb44a4ec217da7",
+  "GSE183653.txt": "0c962f5302da967ebca6bfefc65d7c44c7a25c149fa7d9c3214bee396f9f0ed0",
+  "GSE189672.txt": "2167f6f8bff27eef46a38dfd8ce9bcba54c7a7b9927f85135415336703837564"
+ },
+ "host": "tc054",
+ "seconds": 13
+}

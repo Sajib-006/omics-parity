@@ -1,0 +1,72 @@
+{
+ "cohort": {
+  "n": 279,
+  "genes": 5000,
+  "probes": 5000,
+  "ridge_penalty": 1000.0,
+  "mean_oof_r2": 0.3718985617160797,
+  "median_oof_r2": 0.3871486485004425
+ },
+ "labels": [
+  {
+   "n": 279,
+   "sha256_task": "573c2610d64db777b19bca46a5d15b27e1fbd76b3f6ddd16e380e36f8eabd699",
+   "sha256_folds": "00736688791f2764d4429931699fc0d36781424723c1da2e277e4fd1a0a7791a",
+   "name": "target_aml__u000_dense",
+   "cohort": "target_aml",
+   "u": 0.0,
+   "kind": "dense",
+   "index": 10,
+   "seed": 231010,
+   "share_positive": 0.3010752688172043,
+   "corr_zM_zR": -1.3529599583245635e-17,
+   "corr_y_zM": 0.5095470614224883,
+   "corr_y_zR": -0.029437338375751403
+  },
+  {
+   "n": 279,
+   "sha256_task": "941b454edc3fa2b21870903764cca49854b5bc0abb4ecc732ee8290f15141950",
+   "sha256_folds": "dd8e033bff806999e67d42cecac21cbe4b523c58a20f8abc68a45ffdfcb84e1b",
+   "name": "target_aml__u000_sparse",
+   "cohort": "target_aml",
+   "u": 0.0,
+   "kind": "sparse",
+   "index": 11,
+   "seed": 231011,
+   "share_positive": 0.3010752688172043,
+   "corr_zM_zR": -6.3668703921155946e-18,
+   "corr_y_zM": 0.7002527534571406,
+   "corr_y_zR": -0.006720176811084285
+  },
+  {
+   "n": 279,
+   "sha256_task": "193f467810120b2abd457f9d6c7934773f635f3c3092464de9b0feb33fded6fe",
+   "sha256_folds": "bc25751e2f2fd6859820043eb94073b5bb6cf98d1c0d159d0cc364beb8e652ff",
+   "name": "target_aml__u1000_dense",
+   "cohort": "target_aml",
+   "u": 1.0,
+   "kind": "dense",
+   "index": 33,
+   "seed": 231033,
+   "share_positive": 0.3010752688172043,
+   "corr_zM_zR": 6.366870392115594e-18,
+   "corr_y_zM": 0.060009676611701125,
+   "corr_y_zR": 0.6633418575394385
+  },
+  {
+   "n": 279,
+   "sha256_task": "af1e0aab7df8e58963eb7e8b25217669700af3c1186f0045b1b875217439f5eb",
+   "sha256_folds": "d07815ee08e073ef3586c33e92f945318914915947101c42d2afc0f81325db03",
+   "name": "target_aml__u500_dense",
+   "cohort": "target_aml",
+   "u": 0.5,
+   "kind": "dense",
+   "index": 47,
+   "seed": 231047,
+   "share_positive": 0.3010752688172043,
+   "corr_zM_zR": 9.55030558817339e-18,
+   "corr_y_zM": 0.5402182460520866,
+   "corr_y_zR": 0.44702599850062746
+  }
+ ]
+}

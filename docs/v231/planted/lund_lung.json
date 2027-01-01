@@ -1,0 +1,72 @@
+{
+ "cohort": {
+  "n": 117,
+  "genes": 5000,
+  "probes": 5000,
+  "ridge_penalty": 1000.0,
+  "mean_oof_r2": 0.2409326136112213,
+  "median_oof_r2": 0.19225600361824036
+ },
+ "labels": [
+  {
+   "n": 117,
+   "sha256_task": "0fd213ba0ca0e7e3b8fc6b7ccebca23db2a4a2203a4d489a0b0997e18a21a5e6",
+   "sha256_folds": "3ad471f07e64ea8be4344a8a622f8a0ce1698a0f80b17f6e7d20ee2ab9e3b5e6",
+   "name": "lund_lung__u000_dense",
+   "cohort": "lund_lung",
+   "u": 0.0,
+   "kind": "dense",
+   "index": 8,
+   "seed": 231008,
+   "share_positive": 0.29914529914529914,
+   "corr_zM_zR": -1.4548028192349238e-17,
+   "corr_y_zM": 0.6248625559383038,
+   "corr_y_zR": -0.04483370159784162
+  },
+  {
+   "n": 117,
+   "sha256_task": "5d2c828228740f187ee0b4a0268af95aa43a6e314973b0269a2bc8d95c9ef461",
+   "sha256_folds": "c1ded89ef7d0ca121b95511846d411f1d100ab3472d32f445ef9b2f2e41e83b3",
+   "name": "lund_lung__u000_sparse",
+   "cohort": "lund_lung",
+   "u": 0.0,
+   "kind": "sparse",
+   "index": 9,
+   "seed": 231009,
+   "share_positive": 0.29914529914529914,
+   "corr_zM_zR": -6.734984252642519e-17,
+   "corr_y_zM": 0.8602256722701389,
+   "corr_y_zR": -0.029081596115457686
+  },
+  {
+   "n": 117,
+   "sha256_task": "fedee6ff3eb79ea954e11a4de3a54c024f7df31d16c558012ea28b6a7a1054ec",
+   "sha256_folds": "d4a799771d6db2fc92f87cfd4ba88a4bbb6e4f9eae13aef8cb059a31fa6427fc",
+   "name": "lund_lung__u1000_dense",
+   "cohort": "lund_lung",
+   "u": 1.0,
+   "kind": "dense",
+   "index": 32,
+   "seed": 231032,
+   "share_positive": 0.29914529914529914,
+   "corr_zM_zR": -5.3718272491170585e-18,
+   "corr_y_zM": -0.12903614106573902,
+   "corr_y_zR": 0.6826251518713461
+  },
+  {
+   "n": 117,
+   "sha256_task": "3fc59f517d5e04138886191ef870ae44bb48ec47f5509243d7742799dc0a5e70",
+   "sha256_folds": "d2a766adde83129201d5030564891a9e88d680758ced1aff91fb5a22034b9fa8",
+   "name": "lund_lung__u500_dense",
+   "cohort": "lund_lung",
+   "u": 0.5,
+   "kind": "dense",
+   "index": 46,
+   "seed": 231046,
+   "share_positive": 0.29914529914529914,
+   "corr_zM_zR": 2.292030551720836e-17,
+   "corr_y_zM": 0.6096951958531026,
+   "corr_y_zR": 0.4723283299540911
+  }
+ ]
+}

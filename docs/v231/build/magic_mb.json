@@ -1,0 +1,69 @@
+{
+ "cohort": "magic_mb",
+ "patients_asked": 699,
+ "patients_found": 699,
+ "omics": {
+  "mrna": {
+   "file": "GSE85217_M_exp_763_MB_SubtypeStudy_TaylorLab.txt.gz",
+   "platform": [
+    "GPL22286"
+   ],
+   "gene_names_from": "HGNC symbol, Ensembl id when blank",
+   "rows_named_by_ensembl": 1415,
+   "rows_in_source": 21641,
+   "rows_without_gene_name": 0,
+   "rows_after_name_average": 21638,
+   "range_before_log": [
+    1.7337265014648438,
+    13.869585037231445
+   ],
+   "log2_applied": false,
+   "features_before_rules": 21638,
+   "dropped_missing_over_20pct": 0,
+   "dropped_one_value": 0,
+   "features_after_rules": 21638,
+   "value_range": [
+    1.7337265014648438,
+    13.869585037231445
+   ],
+   "share_missing": 0.0,
+   "patients_all_missing": 0,
+   "sha256_X": "9079383b7be00ccce01c81ed308c7a1c1c5e5a6a88983fb40506d70c62b0c4f2",
+   "sha256_f": "25c6207768991bfc89189089e2ddce67117cf9914e44890adae8ef4591fd127d"
+  },
+  "meth": {
+   "file": "GSE85212_Methylation_763samples_SubtypeStudy_TaylorLab_beta_values.txt.gz",
+   "platform": [
+    "GPL13534"
+   ],
+   "rows_in_source": 321174,
+   "range_source": [
+    2.7450074412627146e-05,
+    0.9999408721923828
+   ],
+   "features_before_rules": 321174,
+   "dropped_missing_over_20pct": 0,
+   "dropped_one_value": 0,
+   "features_after_rules": 321174,
+   "value_range": [
+    2.7450074412627146e-05,
+    0.9999408721923828
+   ],
+   "share_missing": 0.0,
+   "patients_all_missing": 0,
+   "sha256_X": "6da2202cf65c6cf2f16c26b57f22a47ed2f3ea83d8b0ec6db4961c4abf335037",
+   "sha256_f": "646f98a0a191d1d465c97527bbba920c4b4a53c68e5370a2e8460a8be2d6366c"
+  }
+ },
+ "labels_sha256": "2c8edd21eba9197fbfb0e581747d7422b968a3b651bcfc6b157f78ef66e66b06",
+ "meta_files_sha256": {
+  "GPL10558.txt": "d6778933fa5b2d924bc5ab23ad0936f925509fb9da1c64cc3f2830662e18395e",
+  "GPL14550.txt": "4f1655c3c43a5cca1d2e4d36541a77f3e29fcd81c7b8eacd6580de7fa4bc8967",
+  "GPL16876.txt": "68d8fbec1f69291f4f8ab6523cea02d63dd85fd6466ccd64b4c2f26c3a263ffa",
+  "GSE183647.txt": "e81edb539de557a906e9ce6ddd8775a5e634e215dae35d8b85cb44a4ec217da7",
+  "GSE183653.txt": "0c962f5302da967ebca6bfefc65d7c44c7a25c149fa7d9c3214bee396f9f0ed0",
+  "GSE189672.txt": "2167f6f8bff27eef46a38dfd8ce9bcba54c7a7b9927f85135415336703837564"
+ },
+ "host": "tc091",
+ "seconds": 74
+}

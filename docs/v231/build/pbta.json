@@ -1,0 +1,86 @@
+{
+ "cohort": "pbta",
+ "patients_asked": 465,
+ "patients_found": 465,
+ "omics": {
+  "mrna": {
+   "file": "gene-expression-rsem-tpm-collapsed.rds",
+   "r_object": "data.frame 60325 x 4124 | row ids from row names",
+   "platform": [
+    "RNA-seq"
+   ],
+   "rna_library": {
+    "stranded": 465
+   },
+   "composition_rna": {
+    "Solid Tissue": 465
+   },
+   "composition_meth": {
+    "Solid Tissue": 465
+   },
+   "same_sample_id": 465,
+   "rows_in_source": 60325,
+   "rows_without_gene_name": 0,
+   "rows_after_name_average": 60325,
+   "range_before_log": [
+    0.0,
+    421042.5625
+   ],
+   "log2_applied": true,
+   "features_before_rules": 60325,
+   "dropped_missing_over_20pct": 0,
+   "dropped_one_value": 4861,
+   "features_after_rules": 55464,
+   "value_range": [
+    0.0,
+    18.683610916137695
+   ],
+   "share_missing": 0.0,
+   "patients_all_missing": 0,
+   "sha256_X": "d68216cfd607775ef20507ac628382b8c15a4290ab0ea88bb8d9981476fe8947",
+   "sha256_f": "3090983d410caca8359fd90cd5294b558eb0aa4be3d56138d39e268c250a3831"
+  },
+  "meth": {
+   "file": "methyl-beta-values.rds",
+   "r_object": "data.frame 1702675 x 2783 | row ids from column Probe_ID",
+   "probe_ids_listed_twice_in_source": 835424,
+   "rows_empty_for_every_patient": 867251,
+   "rows_in_source": 1702675,
+   "platform": "array type not given in histologies.tsv",
+   "range_source": [
+    0.0,
+    0.9959268569946289
+   ],
+   "share_missing_per_sample_quantiles_0_25_50_75_100": [
+    0.5093461758703217,
+    0.5093461758703217,
+    0.5093461758703217,
+    0.5093461758703217,
+    0.5093461758703217
+   ],
+   "features_before_rules": 1702675,
+   "dropped_missing_over_20pct": 867251,
+   "dropped_one_value": 0,
+   "features_after_rules": 835424,
+   "value_range": [
+    0.0,
+    0.9959268569946289
+   ],
+   "share_missing": 0.0,
+   "patients_all_missing": 0,
+   "sha256_X": "18422d760d82e852ae04a9a2d966568186a00a21df7b17dc574b827da16ad911",
+   "sha256_f": "c5191b22d43233111fb7560d957621c006af7ddcafdf9eee06e11405b9b5255d"
+  }
+ },
+ "labels_sha256": "2c8edd21eba9197fbfb0e581747d7422b968a3b651bcfc6b157f78ef66e66b06",
+ "meta_files_sha256": {
+  "GPL10558.txt": "d6778933fa5b2d924bc5ab23ad0936f925509fb9da1c64cc3f2830662e18395e",
+  "GPL14550.txt": "4f1655c3c43a5cca1d2e4d36541a77f3e29fcd81c7b8eacd6580de7fa4bc8967",
+  "GPL16876.txt": "68d8fbec1f69291f4f8ab6523cea02d63dd85fd6466ccd64b4c2f26c3a263ffa",
+  "GSE183647.txt": "e81edb539de557a906e9ce6ddd8775a5e634e215dae35d8b85cb44a4ec217da7",
+  "GSE183653.txt": "0c962f5302da967ebca6bfefc65d7c44c7a25c149fa7d9c3214bee396f9f0ed0",
+  "GSE189672.txt": "2167f6f8bff27eef46a38dfd8ce9bcba54c7a7b9927f85135415336703837564"
+ },
+ "host": "tc265",
+ "seconds": 16
+}

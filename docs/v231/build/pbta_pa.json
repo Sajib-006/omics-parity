@@ -1,0 +1,78 @@
+{
+ "cohort": "pbta_pa",
+ "patients_asked": 110,
+ "patients_found": 110,
+ "omics": {
+  "mrna": {
+   "file": "gene-expression-rsem-tpm-collapsed.rds",
+   "r_object": "data.frame 60325 x 4124 | row ids from row names",
+   "platform": [
+    "RNA-seq"
+   ],
+   "rna_library": {
+    "stranded": 110
+   },
+   "composition_rna": {
+    "Solid Tissue": 110
+   },
+   "composition_meth": {
+    "Solid Tissue": 110
+   },
+   "same_sample_id": 110,
+   "rows_in_source": 60325,
+   "rows_without_gene_name": 0,
+   "rows_after_name_average": 60325,
+   "range_before_log": [
+    0.0,
+    353283.59375
+   ],
+   "log2_applied": true,
+   "features_before_rules": 60325,
+   "dropped_missing_over_20pct": 0,
+   "dropped_one_value": 10292,
+   "features_after_rules": 50033,
+   "value_range": [
+    0.0,
+    18.430471420288086
+   ],
+   "share_missing": 0.0,
+   "patients_all_missing": 0,
+   "sha256_X": "bbaf44e01f1ec783250318624e8555875d3b07b8cb3e66020376e872ccb73ebe",
+   "sha256_f": "39155591d67d8bf156a73860ee2808d036eca7a17374cc2b98da01bf3f6ee324"
+  },
+  "meth": {
+   "file": "methyl-beta-values.rds",
+   "r_object": "data.frame 1702675 x 2783 | row ids from column Probe_ID",
+   "probe_ids_listed_twice_in_source": 835424,
+   "rows_empty_for_every_patient": 867251,
+   "rows_in_source": 1702675,
+   "platform": "array type not given in histologies.tsv",
+   "range_source": [
+    0.0,
+    0.9956594705581665
+   ],
+   "share_missing_per_sample_quantiles_0_25_50_75_100": [
+    0.5093461758703217,
+    0.5093461758703217,
+    0.5093461758703217,
+    0.5093461758703217,
+    0.5093461758703217
+   ],
+   "features_before_rules": 1702675,
+   "dropped_missing_over_20pct": 867251,
+   "dropped_one_value": 0,
+   "features_after_rules": 835424,
+   "value_range": [
+    0.0,
+    0.9956594705581665
+   ],
+   "share_missing": 0.0,
+   "patients_all_missing": 0,
+   "sha256_X": "08d2e15f0b94f4264606cc70c6c60a9e57918525db13dee6c8c251f47f66e198",
+   "sha256_f": "c5191b22d43233111fb7560d957621c006af7ddcafdf9eee06e11405b9b5255d"
+  }
+ },
+ "labels_sha256": "aebfaf0fe5f09fadfa060cc4e3bdd653ad78edd86584ed8465fecbc74006159c",
+ "host": "owl096",
+ "seconds": 144
+}

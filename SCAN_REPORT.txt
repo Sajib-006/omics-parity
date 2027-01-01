@@ -1,6 +1,6 @@
 SCAN REPORT, version 1.0
 
-Files scanned: 3714 (before this report was added).
+Files scanned: 3931 (before this report was added).
 
 Checks over all file contents:
   API keys, access tokens, private keys: none found
@@ -12,7 +12,7 @@ Checks over all file contents:
   Journal or conference names: none found
 
 Changes made to the released copies:
-  47 files had absolute paths, host or account names, or a target journal name
+  60 files had absolute paths, host or account names, or a target journal name
   replaced. See PATH_CHANGES.csv. docs/GIT_LOG.txt had two commit subjects edited
   to remove journal names.
 
@@ -21,7 +21,7 @@ test in the paper's table. Internal working notes were removed. Hashes in the ke
 entries are unchanged.
 
 Left as they were:
-  49 files still hold absolute server paths. Their hashes are recorded in
+  53 files still hold absolute server paths. Their hashes are recorded in
   freeze or result files, so they are kept byte for byte (one of them also holds a
   local path with the author's user name).
 
@@ -74,6 +74,10 @@ Left as they were:
   scripts/score_transfer_v220.py
   scripts/score_transfer_v222.py
   scripts/v222_common.py
+  scripts/v231/arc_build_v231.slurm
+  scripts/v231/arc_v231.slurm
+  scripts/v231/build_v231.py
+  scripts/v231/common_v231.py
 
 Left out on purpose:
   raw and processed omics data, model checkpoints, per-patient label tables,
@@ -84,4 +88,5 @@ Still in the release:
   Some figure source files (figures/bio_v216, poster/figs_v2/data) hold public
   patient identifiers, labels and the values of single genes, proteins or
   methylation sites from the public TCGA, CPTAC and GEO cohorts. Per-patient
-  predictions of the outside tests are not in the release.
+  predictions of the outside tests and of the clinical-label test are not in the
+  release.

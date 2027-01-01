@@ -22,8 +22,8 @@ The project had other working names during development. They still appear in som
 The folders follow the layout of the project repository. The `vNNN` suffix in a
 file name is the internal number of the study step. For example, v217 is the
 expanded mechanism panel, v222 the outside equivalence test and the standard
-analyses, v228 the readability test, and v229 the same learner with and without the
-extra omics.
+analyses, v228 the readability test, v229 the same learner with and without the
+extra omics, and v231 the clinical-label equivalence test.
 
 ## Installation
 
@@ -89,6 +89,7 @@ in `docs/` gives the exact settings.
 | Outside transfer of the class rule | `labels_transfer_v220.py`, `download_transfer_v220.py`, `harmonise_transfer_v220.py`, `transfer_fit_v220.py`, `score_transfer_v220.py` |
 | Outside equivalence test | `labels_tcga_v222.py`, `labels_transfer_v222.py`, `make_tasklist_v222.py`, `download_transfer_v222.py`, `build_tcga_sets_v222.py`, `harmonise_transfer_v222.py`, `transfer_fit_v222.py`, `score_transfer_v222.py` |
 | Same learner with and without the extra omics | `fit_same_learner_v229.py`, `score_same_learner_v229.py` (results in `docs/v229/`) |
+| Clinical-label equivalence test | In `scripts/v231/`: `make_labels_v231.py`, `gdc_manifest_v231.py`, `download_v231.sh`, `extract_pbta_v231.R`, `build_v231.py`, `planted_v231.py`, `tasks_v231.py`, `fit_v231.py`, `check_v231.py`, `score_v231.py`, `recompute_v231.py`; the secondary sets use the `*_sec_v231.py` files and `fit_em_v231.py` (results in `docs/v231/`) |
 | Training size, missing omics, all patients, DIABLO, runtime | `curves_v222.py`, `missing_v222.py`, `build_allpat_v222.py`, `diablo_v222.py`, `runtime_v222.py`, `score_v222_standard.py` |
 | Biology tests | `bio_*_v212.py`, `bioval_*_v213.py`, `share_*_v217.py`, `scripts_v216/` |
 | Readability test | `labels_v227.py`, `build_cache_v227.py`, `folds_v227.py`, `planted_v227.py`, then `folds_v228.py`, `planted_v228.py`, `fit_v228.py`, `score_v228.py` |
@@ -144,6 +145,9 @@ genes from the public cohorts.
 | MOGONET release | Breast cancer (PAM50) and ROSMAP sets | github.com/txWang/MOGONET; ROSMAP source data are under the terms of the AD Knowledge Portal |
 | CPTAC (GDC, PDC, LinkedOmics) | Outside cohorts | gdc.cancer.gov, pdc.cancer.gov, linkedomics.org; file ids and checksums in `docs/transfer_v220/`, `docs/transfer_v222/manifest/` |
 | GEO GSE39582, GSE62254, GSE36278 | Outside biology checks | ncbi.nlm.nih.gov/geo |
+| GEO GSE183656, GSE189672, GSE189521, GSE73517, GSE73515, GSE66863, GSE66836, GSE60645, GSE85217, GSE85212, GSE263455, GSE68339 | Clinical-label test | ncbi.nlm.nih.gov/geo |
+| GDC projects TARGET-AML, TARGET-WT, TARGET-NBL, CGCI-HTMCP-CC, CPTAC-3 | Clinical-label test | gdc.cancer.gov; file ids and checksums in `docs/v231/gdc_manifest.tsv` and `gdc_manifest_sec.tsv` |
+| Open Pediatric Cancer Project, release 15 | Clinical-label test | Open data bucket; file list in `scripts/v231/download_v231.sh` |
 | cBioPortal studies for prostate cancer, METABRIC | Outside checks | cbioportal.org |
 | CGGA | Outside glioma cohort | cgga.org.cn |
 | MSigDB 2024.1 | Gene sets | gsea-msigdb.org |
@@ -158,6 +162,7 @@ Each source has its own terms of use. Please follow them.
 | `docs/transfer_v222/srcmd5_v222.txt`, `set_hashes_v222.json` | TCGA source files (md5) and built task sets |
 | `docs/v227/hashes_deepmed2_v227.txt`, `hashes_arc_v227.txt` | Pooled TCGA source files, including RPPA and MC3 |
 | `docs/transfer_v220/SHA256SUMS`, `docs/transfer_v220/harm/SHA256SUMS`, `docs/transfer_v222/harm/SHA256SUMS` | Outside cohort files |
+| `docs/v231/code_freeze.sha256`, `labels.sha256`, `labels_sec.sha256` | Code and label tables of the clinical-label test |
 | `data_manifests/cptac_ucec_md5.txt` | CPTAC endometrial files |
 
 Some hash lists also name files that are not in this release, such as label
@@ -166,11 +171,11 @@ tables with one row per patient.
 ## Not included
 
 - Raw and processed omics data, built task sets and model checkpoints.
-- Label tables with one row per patient for the outside and pooled tasks. The
+- Label tables with one row per patient for the outside, pooled and clinical-label tasks. The
   label scripts rebuild them.
 - Per-patient predictions for ROSMAP.
-- Per-patient predictions of the outside tests, the standard analyses and the
-  readability test. Their scored files are in `docs/` and `figures/`.
+- Per-patient predictions of the outside tests, the standard analyses, the
+  readability test and the clinical-label test. Their scored files are in `docs/` and `figures/`.
 - Most of the code for methods that were stopped by their own rules. Their plan and result
   files are in `docs/`.
 

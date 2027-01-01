@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Builds the six main figures of the paper from the CSV and JSON files named in docs/STORY_LOCK_v224.md section 4.
-Run from anywhere: python3 paper/scripts/make_figures.py. Output: paper/figures/fig1.pdf ... fig6.pdf (and .png). Arial, 7 pt text."""
+"""Builds the main figures of the paper from the CSV and JSON files named in docs/STORY_LOCK_v224.md section 4.
+Run from anywhere: python3 paper/scripts/make_figures.py. Output: paper/figures/fig1.pdf ... fig6.pdf, fig_frontier.pdf and fig_clinical.pdf (and .png). Arial, 7 pt text."""
 from pathlib import Path
 import json, numpy as np, pandas as pd, matplotlib
 matplotlib.use('Agg')
@@ -36,24 +36,26 @@ def band(ax, horiz=True):
 
 # ------------------------------------------------------------------ Fig 1 study design
 def fig1():
-    fig = plt.figure(figsize=(W, 6.3)); gs = fig.add_gridspec(3, 1, height_ratios=[1.55, 0.9, 1.05], hspace=0.28)
+    fig = plt.figure(figsize=(W, 6.8)); gs = fig.add_gridspec(3, 1, height_ratios=[2.0, 0.9, 1.05], hspace=0.28)
     def box(ax, x, y, w, h, txt, fc='#f3f3f3', ec='#555', fs=6.5, bold=False):
         ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle='round,pad=0.005,rounding_size=0.01', fc=fc, ec=ec, lw=0.6))
         ax.text(x + w / 2, y + h / 2, txt, ha='center', va='center', fontsize=fs, fontweight='bold' if bold else 'normal', linespacing=1.25)
     ax = fig.add_subplot(gs[0]); ax.axis('off'); ax.set_xlim(0, 1); ax.set_ylim(0, 1); letter(ax, 'a', 0, 1.0); title(ax, 'Tasks and cohorts')
-    ax.text(0.17, 0.93, 'TCGA and ROSMAP tasks (training and test)', ha='center', fontweight='bold'); ax.text(0.72, 0.93, 'Cohorts outside TCGA (scored once)', ha='center', fontweight='bold')
-    box(ax, 0.01, 0.62, 0.32, 0.24, '30 task sets rebuilt in TCGA\nsame labels as the 30 outside tasks', '#dbe9f5', BLUE)
-    box(ax, 0.01, 0.33, 0.32, 0.22, '23 new panel tasks\nclass map fixed before they were built', '#dbe9f5', BLUE)
-    box(ax, 0.01, 0.04, 0.32, 0.22, '42 benchmark tasks\n16 design, 11 held-out, 15 panel', '#dbe9f5', BLUE)
-    box(ax, 0.43, 0.62, 0.54, 0.24, '30 tasks, 7 CPTAC-3 cohorts (primary test)\n' + ', '.join(f'{k.replace("cptac3_", "").upper()} {v}' for k, v in sorted(FN['cohort_counts'].items())), '#fbe5d6', ORANGE)
-    box(ax, 0.43, 0.33, 0.54, 0.22, '10 earlier tasks, 4 CPTAC-3 cohorts\nHNSC, PAAD, STAD, UCEC (class rule transfer check)', '#fbe5d6', ORANGE)
-    box(ax, 0.43, 0.04, 0.54, 0.22, '9 mRNA-only tasks, 5 cohorts\nGSE39582, ACRG, METABRIC, CGGA, CPTAC-2', '#fbe5d6', ORANGE)
-    for y in (0.74, 0.44): ax.add_patch(FancyArrowPatch((0.34, y), (0.42, y), arrowstyle='-|>', mutation_scale=7, lw=0.7, color='#555'))
+    ax.text(0.17, 0.945, 'TCGA and ROSMAP tasks (training and test)', ha='center', fontweight='bold'); ax.text(0.72, 0.945, 'Cohorts outside TCGA (scored once)', ha='center', fontweight='bold')
+    ct = pd.read_csv(R / 'docs/v231/task_table_v231.csv'); ct = ct[ct.set == 'main']; fc = ct.family.value_counts()
+    box(ax, 0.01, 0.72, 0.32, 0.175, '30 task sets rebuilt in TCGA\nsame labels as the 30 outside tasks', '#dbe9f5', BLUE)
+    box(ax, 0.01, 0.49, 0.32, 0.175, '23 new panel tasks\nclass map fixed before they were built', '#dbe9f5', BLUE)
+    box(ax, 0.01, 0.26, 0.32, 0.175, '42 benchmark tasks\n16 design, 11 held-out, 15 panel', '#dbe9f5', BLUE)
+    box(ax, 0.43, 0.72, 0.54, 0.175, '30 tasks, 7 CPTAC-3 cohorts (primary test)\n' + ', '.join(f'{k.replace("cptac3_", "").upper()} {v}' for k, v in sorted(FN['cohort_counts'].items())), '#fbe5d6', ORANGE)
+    box(ax, 0.43, 0.49, 0.54, 0.175, '10 earlier tasks, 4 CPTAC-3 cohorts\nHNSC, PAAD, STAD, UCEC (class rule transfer check)', '#fbe5d6', ORANGE)
+    box(ax, 0.43, 0.26, 0.54, 0.175, '9 mRNA-only tasks, 5 cohorts\nGSE39582, ACRG, METABRIC, CGGA, CPTAC-2', '#fbe5d6', ORANGE)
+    box(ax, 0.43, 0.03, 0.54, 0.175, f'{len(ct)} clinical-label tasks, {ct.cohort.nunique()} further cohorts\n{fc["type"]} tumor type, {fc["grade"]} grade, {fc["extent"]} extent (cross-validation in each cohort)', '#fbe5d6', ORANGE)
+    for y in (0.8075, 0.5775): ax.add_patch(FancyArrowPatch((0.34, y), (0.42, y), arrowstyle='-|>', mutation_scale=7, lw=0.7, color='#555'))
     ax = fig.add_subplot(gs[1]); ax.axis('off'); ax.set_xlim(0, 1); ax.set_ylim(0, 1); letter(ax, 'b', 0, 1.0); title(ax, 'Study protocol')
-    st = [('Held-out\ntasks', 'v208\ncommit d43ad8c'), ('Mechanism\npanel', 'v217\ncommit 457d569'), ('Outside\ncheck', 'v220\nplan 78ece9c'), ('Training size,\nmissing omics,\nDIABLO', 'v222\ncommit 5337e36'), ('Outside\nequivalence test', 'v222\ncommit 9f4e947'), ('Readability\ntest', 'v228\ncommit d8fe09f')]
+    st = [('Held-out\ntasks', 'v208\ncommit d43ad8c'), ('Mechanism\npanel', 'v217\ncommit 457d569'), ('Outside\ncheck', 'v220\nplan 78ece9c'), ('Training size,\nmissing omics,\nDIABLO', 'v222\ncommit 5337e36'), ('Outside\nequivalence\ntest', 'v222\ncommit 9f4e947'), ('Readability\ntest', 'v228\ncommit d8fe09f'), ('Clinical\nlabels', 'v231\nplan 9b1aac2')]
     for i, (a, b) in enumerate(st):
-        x = 0.01 + i * 0.167; box(ax, x, 0.42, 0.138, 0.4, a, '#eef5ea', GREEN); ax.text(x + 0.069, 0.22, 'freeze ' + b, ha='center', va='center', fontsize=6, color='#333')
-        if i < 5: ax.add_patch(FancyArrowPatch((x + 0.143, 0.62), (x + 0.165, 0.62), arrowstyle='-|>', mutation_scale=7, lw=0.7, color='#555'))
+        x = 0.006 + i * 0.1435; box(ax, x, 0.42, 0.119, 0.4, a, '#eef5ea', GREEN, 6.3); ax.text(x + 0.0595, 0.22, 'freeze ' + b, ha='center', va='center', fontsize=6, color='#333')
+        if i < len(st) - 1: ax.add_patch(FancyArrowPatch((x + 0.122, 0.62), (x + 0.142, 0.62), arrowstyle='-|>', mutation_scale=7, lw=0.7, color='#555'))
     ax.text(0.5, -0.02, 'In every stage the plan, the task list and the pass bars were committed first. Each test was scored in one run\n(MMDynamics and MOGONET scores were corrected later, see Methods).', ha='center', va='center', fontsize=6.5, color='#333')
     ax = fig.add_subplot(gs[2]); ax.axis('off'); ax.set_xlim(0, 1); ax.set_ylim(0, 1); letter(ax, 'c', 0, 1.0); title(ax, 'Classifiers')
     simple = ['Late fusion\n(LE)', 'Stacked\nlate fusion', 'L2 logistic\n(L2C)', 'Elastic net\n(ENET)', 'XGBoost\n(XGB)', 'RBF SVM', 'mRNA-only\n(MRNA)']
@@ -282,5 +284,29 @@ def fig_frontier():
     b.set_xlabel('Smallest detected layer-only share'); b.legend(frameon=False, loc='upper right', ncol=2, fontsize=6, handletextpad=0.3, columnspacing=0.8)
     save(fig, 'fig_frontier')
 
+# ------------------------------------------------------------------ clinical labels: scores per task and all readings
+def fig_clinical():
+    t = pd.read_csv(R / 'docs/v231/task_table_v231.csv'); t = t[t.set == 'main'].copy(); r = pd.read_csv(R / 'paper/numbers/clinical_readings.csv')
+    fig, (a, b) = plt.subplots(1, 2, figsize=(W, 3.9), gridspec_kw={'wspace': 0.92, 'width_ratios': [1, 1]})
+    t['o'] = t.family.map({'type': 0, 'grade': 1, 'extent': 2}); t['m'] = (t.skill_expression + t.skill_all) / 2; t = t.sort_values(['o', 'm'], ascending=[True, False]).reset_index(drop=True)
+    letter(a, 'a'); title(a, 'Scores per task'); y = []; k = 0
+    for i, x in t.iterrows():
+        if i and x.o != t.o[i - 1]: k += 1
+        y.append(i + k * 1.3 + 1)
+    for v, (yy, x) in zip(y, zip(y, t.itertuples())): a.plot([x.skill_expression, x.skill_all], [yy, yy], color='#bbb', lw=1, zorder=1)
+    a.scatter(t.skill_all, y, s=20, facecolor='white', edgecolor=BLUE, lw=0.9, zorder=2, label='All omics'); a.scatter(t.skill_expression, y, s=9, color=ORANGE, lw=0, zorder=3, label='Expression alone')
+    a.axvline(0, color='#555', lw=0.6, ls='--'); a.set_yticks(y); a.set_yticklabels(t.cohort, fontsize=6.2)
+    for o, n in enumerate(['Tumor type', 'Grade', 'Extent']): yy = min(v for v, q in zip(y, t.o) if q == o) - 0.95; a.text(0.99, yy, n, transform=a.get_yaxis_transform(), ha='right', va='center', fontsize=6.5, fontweight='bold')
+    a.set_ylim(max(y) + 0.8, -0.8); a.set_xlim(-0.06, 0.78); a.set_xlabel('Macro-F1 minus chance'); a.legend(frameon=False, loc='lower right', bbox_to_anchor=(1.02, 0.0), handletextpad=0.1, fontsize=6.2)
+    letter(b, 'b'); title(b, 'Share of the score above chance kept'); hi = 1.32; n = len(r); b.axvspan(0.85, 2, color='#eef5ea', zorder=0, lw=0); b.axvline(0.85, color=GREEN, lw=0.8); b.axvline(1, color='#555', lw=0.6, ls='--')
+    for i, x in enumerate(r.itertuples()):
+        yy = i + (0.6 if i else 0); c = 'k' if i == 0 else BLUE if x.verdict == 'equivalent' else RED if x.verdict == 'not shown' else GREY
+        b.plot([x.skill_lo, min(x.skill_hi, hi)], [yy, yy], color=c, lw=1.2, zorder=2); b.scatter(x.skill_ratio, yy, s=14, color=c, lw=0, zorder=3)
+        if x.skill_hi > hi: b.annotate('', xy=(hi + 0.012, yy), xytext=(hi - 0.03, yy), arrowprops=dict(arrowstyle='-|>', color=c, lw=1, mutation_scale=6), zorder=3)
+    b.set_yticks([0] + [i + 0.6 for i in range(1, n)]); b.set_yticklabels([f"{x.reading.replace('Expression and methylation only', 'Without miRNA')} ({x.tasks})" for x in r.itertuples()], fontsize=6.2); b.set_ylim(n + 0.2, -0.8); b.set_xlim(0.82, 1.335); b.set_xlabel('Expression alone / all omics (90% interval)')
+    for c, n_ in ((BLUE, 'Equivalent'), (RED, 'Not shown'), (GREY, 'Too weak to compare')): b.plot([], [], '-o', color=c, ms=3, lw=1.2, label=n_)
+    b.legend(frameon=False, loc='upper center', bbox_to_anchor=(0.35, -0.13), ncol=3, fontsize=6.2, handletextpad=0.3, columnspacing=0.8)
+    save(fig, 'fig_clinical')
+
 if __name__ == '__main__':
-    for f in (fig1, fig2, fig3, fig4, fig5, fig6, fig_frontier): f(); print('done', f.__name__)
+    for f in (fig1, fig2, fig_clinical, fig3, fig4, fig5, fig6, fig_frontier): f(); print('done', f.__name__)

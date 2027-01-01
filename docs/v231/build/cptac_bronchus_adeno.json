@@ -1,0 +1,92 @@
+{
+ "cohort": "cptac_bronchus_adeno",
+ "patients_asked": 224,
+ "patients_found": 224,
+ "omics": {
+  "mrna": {
+   "file": "GDC STAR counts, tpm_unstranded",
+   "platform": [
+    "RNA-seq"
+   ],
+   "range_before_log": [
+    0.0,
+    451925.25
+   ],
+   "log2_applied": true,
+   "rows_in_source": 60660,
+   "rows_without_gene_name": 0,
+   "rows_after_name_average": 59427,
+   "patients_with_rna_and_meth_from_same_sample": 224,
+   "features_before_rules": 59427,
+   "dropped_missing_over_20pct": 0,
+   "dropped_one_value": 2846,
+   "features_after_rules": 56581,
+   "value_range": [
+    0.0,
+    18.785728454589844
+   ],
+   "share_missing": 0.0,
+   "patients_all_missing": 0,
+   "sha256_X": "ba53ec9e694bbefe339762bf5bf96f6104d459246a5d740060a85131ca6a4395",
+   "sha256_f": "7ac4a9eb83bf36ef46be4719aef4557606032c31ff59dda735157cd64a86f8ba"
+  },
+  "meth": {
+   "file": "GDC SeSAMe beta values",
+   "platform": [
+    "EPIC",
+    "EPICv2"
+   ],
+   "array_types": {
+    "EPIC": 216,
+    "EPICv2": 8
+   },
+   "manifest_platform": {
+    "Illumina Methylation Epic": 216,
+    "Illumina Methylation Epic v2": 8
+   },
+   "rows_in_source": 1075410,
+   "probes_on_every_array": 721802,
+   "files_with_probe_suffixes": 0,
+   "features_before_rules": 721802,
+   "dropped_missing_over_20pct": 125794,
+   "dropped_one_value": 0,
+   "features_after_rules": 596008,
+   "value_range": [
+    0.0005494969664141536,
+    0.9989795088768005
+   ],
+   "share_missing": 0.047196109663916304,
+   "patients_all_missing": 0,
+   "sha256_X": "67cc66866faef961b5e6ebc317af37f29e2b4b2fc808c4e242b0b36ec8f6459e",
+   "sha256_f": "def201d5ddc90c4fb82bddda975b098b2a1eed1e141b3e3cccea1dd95a0ffb3a"
+  },
+  "mirna": {
+   "file": "GDC miRNA, reads per million",
+   "platform": [
+    "miRNA-seq"
+   ],
+   "patients_with_mirna": 224,
+   "rows_in_source": 1881,
+   "range_before_log": [
+    0.0,
+    624490.25
+   ],
+   "log2_applied": true,
+   "features_before_rules": 1881,
+   "dropped_missing_over_20pct": 0,
+   "dropped_one_value": 311,
+   "features_after_rules": 1570,
+   "value_range": [
+    0.0,
+    19.252321243286133
+   ],
+   "share_missing": 0.0,
+   "patients_all_missing": 0,
+   "sha256_X": "be94d647d5e0283f554622e009e4e37d723c529dd1147057085dd20c6663eb85",
+   "sha256_f": "e472e5cf82b8efa4e7e3ec7c3836d936c6b2ac8af4aa6471b579ef12083b60b9"
+  }
+ },
+ "labels_sha256": "aebfaf0fe5f09fadfa060cc4e3bdd653ad78edd86584ed8465fecbc74006159c",
+ "host": "owl096",
+ "seconds": 260
+}

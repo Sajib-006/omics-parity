@@ -1,0 +1,188 @@
+{
+ "tasks": [
+  "cptac_kidney__extent",
+  "cptac_uterus__extent",
+  "cptac_stomach__extent",
+  "cptac_pancreas__extent",
+  "cptac_bronchus_adeno__extent",
+  "cptac_bronchus_squam__extent",
+  "metabric__grade",
+  "metabric__extent",
+  "metabric__type",
+  "metabric__receptor",
+  "pbta_pa__methclass"
+ ],
+ "described_only": [
+  "metabric__receptor",
+  "pbta_pa__methclass"
+ ],
+ "dropped": [],
+ "labels_sha256": "aebfaf0fe5f09fadfa060cc4e3bdd653ad78edd86584ed8465fecbc74006159c",
+ "real": {
+  "cptac_kidney__extent": {
+   "n": 242,
+   "sha256_task": "945aacf51326f7deaacf1904cd0f727eb79565d6b83fc8c560886cee45cd274d",
+   "sha256_folds": "f7b78e1366c37a15945236e30e90748ca93b864df9cba3be6d88bfc26104b3ad",
+   "classes": {
+    "III-IV": 86,
+    "I-II": 156
+   },
+   "expected": {
+    "I-II": 156,
+    "III-IV": 86
+   },
+   "same_as_expected": true,
+   "cohort_file": "data/v231/cptac_kidney.npz"
+  },
+  "cptac_uterus__extent": {
+   "n": 232,
+   "sha256_task": "e3c1ab753fa7d59c904a88adebf926a1a4086f9ccd089fcdcf85c8b4d6207719",
+   "sha256_folds": "6c9588cdbc1b54981476b7b88dbcb05cb8a9de303d52048118a9f972b42bc0a2",
+   "classes": {
+    "I-II": 186,
+    "III-IV": 46
+   },
+   "expected": {
+    "I-II": 186,
+    "III-IV": 46
+   },
+   "same_as_expected": true,
+   "cohort_file": "data/v231/cptac_uterus.npz"
+  },
+  "cptac_stomach__extent": {
+   "n": 150,
+   "sha256_task": "4d763b716dd88e9969b1715f8e689f1a7ee5aa55e4ea098b4fb70b99bd876a02",
+   "sha256_folds": "2853d766fb203e728ba37d44783e338165e1edaa132ee9fa7ac6952335baa4da",
+   "classes": {
+    "III-IV": 94,
+    "I-II": 56
+   },
+   "expected": {
+    "III-IV": 94,
+    "I-II": 56
+   },
+   "same_as_expected": true,
+   "cohort_file": "data/v231/cptac_stomach.npz"
+  },
+  "cptac_pancreas__extent": {
+   "n": 136,
+   "sha256_task": "0da8ea5f83815597af2fcf8e54ca429eb89cf21984e237555ca3ff65d954b61e",
+   "sha256_folds": "0193516bbb18c2e377c525667f82def29880efe437b779b89cf56088edf44717",
+   "classes": {
+    "I-II": 94,
+    "III-IV": 42
+   },
+   "expected": {
+    "I-II": 94,
+    "III-IV": 42
+   },
+   "same_as_expected": true,
+   "cohort_file": "data/v231/cptac_pancreas.npz"
+  },
+  "cptac_bronchus_adeno__extent": {
+   "n": 224,
+   "sha256_task": "7e99ca2a73a8a6fb93464dc3d2550dbd9b26a5c49c4142a73fbaf32b11f958de",
+   "sha256_folds": "c22b4ec7d5651c7cf77d53f340fa598d0833ee40665a5593348831905ab0c375",
+   "classes": {
+    "III-IV": 54,
+    "I-II": 170
+   },
+   "expected": {
+    "I-II": 170,
+    "III-IV": 54
+   },
+   "same_as_expected": true,
+   "cohort_file": "data/v231/cptac_bronchus_adeno.npz"
+  },
+  "cptac_bronchus_squam__extent": {
+   "n": 105,
+   "sha256_task": "5887a9fc17e28c4eeefadcd160b79f983a5b05bab733fb229d5d7427f92b33ed",
+   "sha256_folds": "249bd30e674917360ea59f98db800d99aa6e1dd2f59c16588cafef38bd9ad10d",
+   "classes": {
+    "I-II": 82,
+    "III-IV": 23
+   },
+   "expected": {
+    "I-II": 82,
+    "III-IV": 23
+   },
+   "same_as_expected": true,
+   "cohort_file": "data/v231/cptac_bronchus_squam.npz"
+  },
+  "metabric__grade": {
+   "n": 1361,
+   "sha256_task": "93974d09119662a987c2f7ecdf10f3b7b7c521921ca501b6227abd8c898cd7ff",
+   "sha256_folds": "7465aece3eadea1aa28c7c91e9db664cc45f9abbfc7d0dd897224097dd54876d",
+   "classes": {
+    "G1-2": 681,
+    "G3": 680
+   },
+   "expected": {
+    "G1-2": 681,
+    "G3": 680
+   },
+   "same_as_expected": true,
+   "cohort_file": "data/v231/metabric.npz"
+  },
+  "metabric__extent": {
+   "n": 1401,
+   "sha256_task": "01497648aa55b43053e1511c47c0a35aad1a14e7695ecd3e1f2041c9661501b2",
+   "sha256_folds": "76cd7506df627043d65931a6405b20875c993da639a70621c8aeee7406be9849",
+   "classes": {
+    "N+": 664,
+    "N0": 737
+   },
+   "expected": {
+    "N0": 737,
+    "N+": 664
+   },
+   "same_as_expected": true,
+   "cohort_file": "data/v231/metabric.npz"
+  },
+  "metabric__type": {
+   "n": 1219,
+   "sha256_task": "d3fc465b7cad51368700a2203519d12b75a59dc8bd6d8f6a4dab2d085f4a95e3",
+   "sha256_folds": "245ff9b070f9aeffd300f4986c9804dff76b5ca924ae1e80b8946c3ed5ae2a60",
+   "classes": {
+    "ductal": 1120,
+    "lobular": 99
+   },
+   "expected": {
+    "ductal": 1120,
+    "lobular": 99
+   },
+   "same_as_expected": true,
+   "cohort_file": "data/v231/metabric.npz"
+  },
+  "metabric__receptor": {
+   "n": 1387,
+   "sha256_task": "b37156c69ea17665348bfc34ab9cff76e5a9d99cebc01c151e196e9b5870dfaf",
+   "sha256_folds": "9dcae902f4976de4f298a5ffaa1a328cea288ad712465fc1a22b549854bb47bb",
+   "classes": {
+    "pos": 1081,
+    "neg": 306
+   },
+   "expected": {
+    "pos": 1081,
+    "neg": 306
+   },
+   "same_as_expected": true,
+   "cohort_file": "data/v231/metabric.npz"
+  },
+  "pbta_pa__methclass": {
+   "n": 110,
+   "sha256_task": "9a2c67a6cfe8e95bb44a4e00f4ccc845f6914bbc3c1242ea8ab72f2374eb4ac6",
+   "sha256_folds": "86ae1eb0da38c0e4346158ef009229e497c727e1e635c4343c1e7dd7aa0e609d",
+   "classes": {
+    "PA_INF": 90,
+    "PA_MID": 20
+   },
+   "expected": {
+    "PA_INF": 90,
+    "PA_MID": 20
+   },
+   "same_as_expected": true,
+   "cohort_file": "data/v231/pbta_pa.npz"
+  }
+ }
+}

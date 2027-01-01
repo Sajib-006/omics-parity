@@ -1,0 +1,71 @@
+{
+ "cohort": "target_nbl",
+ "patients_asked": 132,
+ "patients_found": 132,
+ "omics": {
+  "mrna": {
+   "file": "GDC STAR counts, tpm_unstranded",
+   "platform": [
+    "RNA-seq"
+   ],
+   "range_before_log": [
+    0.0,
+    107157.3515625
+   ],
+   "log2_applied": true,
+   "rows_in_source": 60660,
+   "rows_without_gene_name": 0,
+   "rows_after_name_average": 59427,
+   "patients_with_rna_and_meth_from_same_sample": 132,
+   "features_before_rules": 59427,
+   "dropped_missing_over_20pct": 0,
+   "dropped_one_value": 3835,
+   "features_after_rules": 55592,
+   "value_range": [
+    0.0,
+    16.70938491821289
+   ],
+   "share_missing": 0.0,
+   "patients_all_missing": 0,
+   "sha256_X": "cc43433886f939927e62b6a41f397059a6897c14a6f70f33f8e7f5d0e9493960",
+   "sha256_f": "e2e98d8ed74cb890fe2931074c50008c61396900646385e6bae3f728573ff9f2"
+  },
+  "meth": {
+   "file": "GDC SeSAMe beta values",
+   "platform": [
+    "450k"
+   ],
+   "array_types": {
+    "450k": 132
+   },
+   "manifest_platform": {
+    "Illumina Human Methylation 450": 132
+   },
+   "rows_in_source": 486427,
+   "probes_on_every_array": 486427,
+   "features_before_rules": 486427,
+   "dropped_missing_over_20pct": 72002,
+   "dropped_one_value": 0,
+   "features_after_rules": 414425,
+   "value_range": [
+    0.004869891796261072,
+    0.9948322772979736
+   ],
+   "share_missing": 0.004719701082734201,
+   "patients_all_missing": 0,
+   "sha256_X": "48f6bc8a7fe40fcd608eefac94cf810660cdfd74dbc6c1b3dbe45a15365a3eb5",
+   "sha256_f": "7a8cf0bdfd51d5cc90e6d0b4870fe896ad4d5b5f03e924b019671c9dc7c0fb14"
+  }
+ },
+ "labels_sha256": "2c8edd21eba9197fbfb0e581747d7422b968a3b651bcfc6b157f78ef66e66b06",
+ "meta_files_sha256": {
+  "GPL10558.txt": "d6778933fa5b2d924bc5ab23ad0936f925509fb9da1c64cc3f2830662e18395e",
+  "GPL14550.txt": "4f1655c3c43a5cca1d2e4d36541a77f3e29fcd81c7b8eacd6580de7fa4bc8967",
+  "GPL16876.txt": "68d8fbec1f69291f4f8ab6523cea02d63dd85fd6466ccd64b4c2f26c3a263ffa",
+  "GSE183647.txt": "e81edb539de557a906e9ce6ddd8775a5e634e215dae35d8b85cb44a4ec217da7",
+  "GSE183653.txt": "0c962f5302da967ebca6bfefc65d7c44c7a25c149fa7d9c3214bee396f9f0ed0",
+  "GSE189672.txt": "2167f6f8bff27eef46a38dfd8ce9bcba54c7a7b9927f85135415336703837564"
+ },
+ "host": "tc108",
+ "seconds": 94
+}

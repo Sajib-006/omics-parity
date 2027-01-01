@@ -1,0 +1,66 @@
+{
+ "cohort": "metabric",
+ "patients_asked": 1412,
+ "patients_found": 1412,
+ "omics": {
+  "mrna": {
+   "file": "data_mrna_illumina_microarray.txt",
+   "platform": [
+    "Illumina HT-12 array"
+   ],
+   "range_all_rows": [
+    4.557910442352295,
+    14.879412651062012
+   ],
+   "rows_in_source": 20603,
+   "rows_without_gene_name": 0,
+   "rows_after_name_average": 20385,
+   "range_before_log": [
+    4.557910442352295,
+    14.879412651062012
+   ],
+   "log2_applied": false,
+   "features_before_rules": 20385,
+   "dropped_missing_over_20pct": 0,
+   "dropped_one_value": 0,
+   "features_after_rules": 20385,
+   "value_range": [
+    4.557910442352295,
+    14.879412651062012
+   ],
+   "share_missing": 3.4741981724327935e-07,
+   "patients_all_missing": 0,
+   "sha256_X": "0215682f42823a311cbc122d81dc4df1cc24735ac0463bc1cfce70cb683415f9",
+   "sha256_f": "f99f4b57181f5d59d7c586a877cda9bdac97864b8b75712e86aa1da756d55573"
+  },
+  "meth": {
+   "file": "data_methylation_promoters_rrbs.txt",
+   "platform": [
+    "RRBS, one promoter value per gene"
+   ],
+   "sha256_source": "41ef7fc670a5d28a3619a6767bc516ced3c02439f97b9f60264ceb45d7b6ac8f",
+   "range_source": [
+    0.0,
+    1.0
+   ],
+   "rows_in_source": 13188,
+   "rows_without_gene_name": 0,
+   "rows_after_name_average": 13184,
+   "features_before_rules": 13184,
+   "dropped_missing_over_20pct": 379,
+   "dropped_one_value": 0,
+   "features_after_rules": 12805,
+   "value_range": [
+    0.0,
+    1.0
+   ],
+   "share_missing": 0.023210048748220476,
+   "patients_all_missing": 0,
+   "sha256_X": "0e735b18f61cee6319ffbdad3928db4c6931de37d082a30696cdd017cbe7a8a7",
+   "sha256_f": "0e411f51c9b291b1abfab26235b6cc47d1e70f37c980326491000ec178703776"
+  }
+ },
+ "labels_sha256": "aebfaf0fe5f09fadfa060cc4e3bdd653ad78edd86584ed8465fecbc74006159c",
+ "host": "owl096",
+ "seconds": 17
+}

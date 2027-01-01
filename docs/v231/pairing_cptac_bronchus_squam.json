@@ -1,0 +1,11 @@
+{
+ "n": 105,
+ "mean_rank_share": 0.05619047619047619,
+ "first_share": 0.6857142857142857,
+ "chance_first": 0.047619047619047616,
+ "max_patient_corr_rna": 0.7032008580028218,
+ "max_patient_corr_meth": 0.8049098373382902,
+ "rna_over_95": 0,
+ "meth_over_95": 0,
+ "xist_best_probe_corr": 0.9324972975205895
+}

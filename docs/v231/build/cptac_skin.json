@@ -1,0 +1,100 @@
+{
+ "cohort": "cptac_skin",
+ "patients_asked": 151,
+ "patients_found": 151,
+ "omics": {
+  "mrna": {
+   "file": "GDC STAR counts, tpm_unstranded",
+   "platform": [
+    "RNA-seq"
+   ],
+   "range_before_log": [
+    0.0,
+    754924.875
+   ],
+   "log2_applied": true,
+   "rows_in_source": 60660,
+   "rows_without_gene_name": 0,
+   "rows_after_name_average": 59427,
+   "patients_with_rna_and_meth_from_same_sample": 151,
+   "features_before_rules": 59427,
+   "dropped_missing_over_20pct": 0,
+   "dropped_one_value": 2702,
+   "features_after_rules": 56725,
+   "value_range": [
+    0.0,
+    19.525976181030273
+   ],
+   "share_missing": 0.0,
+   "patients_all_missing": 0,
+   "sha256_X": "d610b7db8216aeb2fbe366c8bd29a20b7caa3ed6b12e524ce1064caa2091ddc0",
+   "sha256_f": "1f43f785a93d80bf88e7361592ef7b535b29a35d4e67b12dcd5a694d400c024a"
+  },
+  "meth": {
+   "file": "GDC SeSAMe beta values",
+   "platform": [
+    "EPIC",
+    "EPICv2"
+   ],
+   "array_types": {
+    "EPIC": 150,
+    "EPICv2": 1
+   },
+   "manifest_platform": {
+    "Illumina Methylation Epic": 157,
+    "Illumina Methylation Epic v2": 16
+   },
+   "rows_in_source": 1075410,
+   "probes_on_every_array": 721802,
+   "files_with_probe_suffixes": 0,
+   "features_before_rules": 721802,
+   "dropped_missing_over_20pct": 57164,
+   "dropped_one_value": 0,
+   "features_after_rules": 664638,
+   "value_range": [
+    0.005302699748426676,
+    0.9949054718017578
+   ],
+   "share_missing": 0.007654258796936295,
+   "patients_all_missing": 0,
+   "sha256_X": "4e90593c61064447c14e99582a0f6afb1059c1e34248016ca3c91873c5cac4aa",
+   "sha256_f": "3577d64c9aa735db8a425dd12c37e7d4d1ac146e2e78c5c736d20b79045f13c1"
+  },
+  "mirna": {
+   "file": "GDC miRNA, reads per million",
+   "platform": [
+    "miRNA-seq"
+   ],
+   "patients_with_mirna": 146,
+   "rows_in_source": 1881,
+   "range_before_log": [
+    0.0,
+    593841.0
+   ],
+   "log2_applied": true,
+   "features_before_rules": 1881,
+   "dropped_missing_over_20pct": 0,
+   "dropped_one_value": 338,
+   "features_after_rules": 1543,
+   "value_range": [
+    0.0,
+    19.179719924926758
+   ],
+   "share_missing": 0.033112582781456956,
+   "patients_all_missing": 5,
+   "sha256_X": "53126876d2dc7b38a135e06f274d9eb7675297893fe1a91b45425e584f3303f1",
+   "sha256_f": "8117de5b4789be806583e4447163e8938a5a5af258d5192f184cc289da34051b"
+  }
+ },
+ "labels_sha256": "2c8edd21eba9197fbfb0e581747d7422b968a3b651bcfc6b157f78ef66e66b06",
+ "meta_files_sha256": {
+  "GPL10558.txt": "d6778933fa5b2d924bc5ab23ad0936f925509fb9da1c64cc3f2830662e18395e",
+  "GPL14550.txt": "4f1655c3c43a5cca1d2e4d36541a77f3e29fcd81c7b8eacd6580de7fa4bc8967",
+  "GPL16876.txt": "68d8fbec1f69291f4f8ab6523cea02d63dd85fd6466ccd64b4c2f26c3a263ffa",
+  "GSE183647.txt": "e81edb539de557a906e9ce6ddd8775a5e634e215dae35d8b85cb44a4ec217da7",
+  "GSE183653.txt": "0c962f5302da967ebca6bfefc65d7c44c7a25c149fa7d9c3214bee396f9f0ed0",
+  "GSE189672.txt": "2167f6f8bff27eef46a38dfd8ce9bcba54c7a7b9927f85135415336703837564"
+ },
+ "host": "tc054",
+ "seconds": 317
+}

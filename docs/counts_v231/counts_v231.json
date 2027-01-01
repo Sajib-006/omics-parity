@@ -1,0 +1,472 @@
+[
+ {
+  "cohort": "ucsf_mening",
+  "source": "UCSF",
+  "family": "grade",
+  "task": "grade 1 / 2 or 3",
+  "n": 185,
+  "classes": {
+   "2-3": 99,
+   "1": 86
+  },
+  "ok": true,
+  "seen_before": "",
+  "omics": "mRNA, methylation",
+  "platform": ""
+ },
+ {
+  "cohort": "berlin_nb",
+  "source": "Berlin",
+  "family": "extent",
+  "task": "stage 4 / other",
+  "n": 105,
+  "classes": {
+   "4": 56,
+   "other": 49
+  },
+  "ok": true,
+  "seen_before": "",
+  "omics": "mRNA, methylation",
+  "platform": ""
+ },
+ {
+  "cohort": "oslo_lung",
+  "source": "Oslo",
+  "family": "extent",
+  "task": "stage I / II to IV",
+  "n": 121,
+  "classes": {
+   "I": 70,
+   "II-IV": 51
+  },
+  "ok": true,
+  "seen_before": "",
+  "omics": "mRNA, methylation",
+  "platform": ""
+ },
+ {
+  "cohort": "lund_lung",
+  "source": "Lund",
+  "family": "type",
+  "task": "adenocarcinoma / other",
+  "n": 117,
+  "classes": {
+   "AC": 77,
+   "other": 40
+  },
+  "ok": true,
+  "seen_before": "",
+  "omics": "mRNA, methylation",
+  "platform": ""
+ },
+ {
+  "cohort": "target_aml",
+  "source": "TARGET",
+  "family": "type",
+  "task": "FAB M1 / M2 / M4 / M5",
+  "n": 215,
+  "classes": {
+   "M2": 66,
+   "M4": 65,
+   "M5": 49,
+   "M1": 35
+  },
+  "ok": true,
+  "seen_before": "",
+  "omics": "mRNA, methylation, miRNA",
+  "platform": ""
+ },
+ {
+  "cohort": "target_aml",
+  "source": "TARGET",
+  "family": "extent",
+  "task": "CNS disease",
+  "n": 279,
+  "classes": {
+   "no": 259,
+   "yes": 20
+  },
+  "ok": true,
+  "seen_before": "",
+  "omics": "mRNA, methylation, miRNA",
+  "platform": ""
+ },
+ {
+  "cohort": "target_wt",
+  "source": "TARGET",
+  "family": "type",
+  "task": "histology FHWT / DAWT",
+  "n": 122,
+  "classes": {
+   "FHWT": 82,
+   "DAWT": 40
+  },
+  "ok": true,
+  "seen_before": "",
+  "omics": "mRNA, methylation, miRNA",
+  "platform": ""
+ },
+ {
+  "cohort": "target_wt",
+  "source": "TARGET",
+  "family": "extent",
+  "task": "stage I-II / III-IV",
+  "n": 122,
+  "classes": {
+   "I-II": 64,
+   "III-IV": 58
+  },
+  "ok": true,
+  "seen_before": "",
+  "omics": "mRNA, methylation, miRNA",
+  "platform": ""
+ },
+ {
+  "cohort": "target_nbl",
+  "source": "TARGET",
+  "family": "type",
+  "task": "histology favorable / unfavorable",
+  "n": 124,
+  "classes": {
+   "unfav": 97,
+   "fav": 27
+  },
+  "ok": true,
+  "seen_before": "",
+  "omics": "mRNA, methylation",
+  "platform": ""
+ },
+ {
+  "cohort": "target_nbl",
+  "source": "TARGET",
+  "family": "extent",
+  "task": "stage 4 / other",
+  "n": 132,
+  "classes": {
+   "4": 106,
+   "other": 26
+  },
+  "ok": true,
+  "seen_before": "",
+  "omics": "mRNA, methylation",
+  "platform": ""
+ },
+ {
+  "cohort": "htmcp_cesc",
+  "source": "CGCI",
+  "family": "type",
+  "task": "keratinizing / non-keratinizing",
+  "n": 102,
+  "classes": {
+   "non": 70,
+   "kerat": 32
+  },
+  "ok": true,
+  "seen_before": "",
+  "omics": "mRNA, methylation, miRNA",
+  "platform": ""
+ },
+ {
+  "cohort": "htmcp_cesc",
+  "source": "CGCI",
+  "family": "grade",
+  "task": "grade G1-2 / G3",
+  "n": 116,
+  "classes": {
+   "G1-2": 65,
+   "G3": 51
+  },
+  "ok": true,
+  "seen_before": "",
+  "omics": "mRNA, methylation, miRNA",
+  "platform": ""
+ },
+ {
+  "cohort": "htmcp_cesc",
+  "source": "CGCI",
+  "family": "extent",
+  "task": "FIGO I-II / III-IV",
+  "n": 119,
+  "classes": {
+   "I-II": 71,
+   "III-IV": 48
+  },
+  "ok": true,
+  "seen_before": "",
+  "omics": "mRNA, methylation, miRNA",
+  "platform": ""
+ },
+ {
+  "cohort": "cptac_skin",
+  "source": "CPTAC",
+  "family": "extent",
+  "task": "stage I-II / III-IV",
+  "n": 151,
+  "classes": {
+   "III-IV": 80,
+   "I-II": 71
+  },
+  "ok": true,
+  "seen_before": "",
+  "omics": "mRNA, methylation, miRNA",
+  "platform": ""
+ },
+ {
+  "cohort": "baylor_mening",
+  "source": "Baylor",
+  "family": "grade",
+  "task": "grade 1 / 2",
+  "n": 110,
+  "classes": {
+   "WHO I": 90,
+   "WHO II": 20
+  },
+  "ok": true,
+  "seen_before": "",
+  "omics": "mRNA, methylation",
+  "platform": ""
+ },
+ {
+  "cohort": "magic_mb",
+  "source": "Toronto MAGIC",
+  "family": "type",
+  "task": "histology classic / desmoplastic or MBEN / LCA",
+  "n": 586,
+  "classes": {
+   "classic": 387,
+   "desmo/MBEN": 127,
+   "LCA": 72
+  },
+  "ok": true,
+  "seen_before": "",
+  "omics": "mRNA, methylation",
+  "platform": ""
+ },
+ {
+  "cohort": "magic_mb",
+  "source": "Toronto MAGIC",
+  "family": "extent",
+  "task": "metastasis M0 / M+",
+  "n": 573,
+  "classes": {
+   "M0": 397,
+   "M+": 176
+  },
+  "ok": true,
+  "seen_before": "",
+  "omics": "mRNA, methylation",
+  "platform": ""
+ },
+ {
+  "cohort": "jgog_ov",
+  "source": "JGOG",
+  "family": "type",
+  "task": "serous / other carcinoma (hospital diagnosis)",
+  "n": 285,
+  "classes": {
+   "serous": 258,
+   "other": 27
+  },
+  "ok": true,
+  "seen_before": "",
+  "omics": "mRNA, methylation",
+  "platform": ""
+ },
+ {
+  "cohort": "oslo_cervix",
+  "source": "Oslo cervix",
+  "family": "extent",
+  "task": "FIGO I-II / III-IV",
+  "n": 121,
+  "classes": {
+   "I-II": 93,
+   "III-IV": 28
+  },
+  "ok": true,
+  "seen_before": "",
+  "omics": "mRNA, methylation",
+  "platform": ""
+ },
+ {
+  "cohort": "metabric",
+  "source": "METABRIC",
+  "family": "grade",
+  "task": "grade 1-2 / 3",
+  "n": 1361,
+  "classes": {
+   "G1-2": 681,
+   "G3": 680
+  },
+  "ok": true,
+  "seen_before": "patients used in the mRNA-only tier",
+  "omics": "mRNA, methylation",
+  "platform": ""
+ },
+ {
+  "cohort": "metabric",
+  "source": "METABRIC",
+  "family": "extent",
+  "task": "nodes N0 / N+",
+  "n": 1401,
+  "classes": {
+   "N0": 737,
+   "N+": 664
+  },
+  "ok": true,
+  "seen_before": "patients used in the mRNA-only tier",
+  "omics": "mRNA, methylation",
+  "platform": ""
+ },
+ {
+  "cohort": "metabric",
+  "source": "METABRIC",
+  "family": "receptor",
+  "task": "ER by staining",
+  "n": 1387,
+  "classes": {
+   "pos": 1081,
+   "neg": 306
+  },
+  "ok": true,
+  "seen_before": "patients used in the mRNA-only tier",
+  "omics": "mRNA, methylation",
+  "platform": ""
+ },
+ {
+  "cohort": "metabric",
+  "source": "METABRIC",
+  "family": "type",
+  "task": "ductal / lobular",
+  "n": 1219,
+  "classes": {
+   "ductal": 1120,
+   "lobular": 99
+  },
+  "ok": true,
+  "seen_before": "label scored before in the mRNA-only tier",
+  "omics": "mRNA, methylation",
+  "platform": ""
+ },
+ {
+  "cohort": "pbta",
+  "source": "CBTN",
+  "family": "type",
+  "task": "embryonal, ependymal and other tumor types (MB, EPN, ATRT, CRANIO)",
+  "n": 372,
+  "classes": {
+   "MB": 171,
+   "EPN": 100,
+   "ATRT": 51,
+   "CRANIO": 50
+  },
+  "ok": true,
+  "seen_before": "",
+  "omics": "mRNA, methylation",
+  "platform": ""
+ },
+ {
+  "cohort": "pbta",
+  "source": "CBTN",
+  "family": "grade",
+  "task": "glioma low / high grade",
+  "n": 318,
+  "classes": {
+   "LGG": 195,
+   "HGG": 123
+  },
+  "ok": true,
+  "seen_before": "",
+  "omics": "mRNA, methylation",
+  "platform": ""
+ },
+ {
+  "cohort": "cptac_kidney",
+  "source": "CPTAC",
+  "family": "extent",
+  "task": "stage I-II / III-IV",
+  "n": 242,
+  "classes": {
+   "I-II": 156,
+   "III-IV": 86
+  },
+  "ok": true,
+  "seen_before": "patients used in the mutation test",
+  "omics": "mRNA, methylation, miRNA",
+  "platform": ""
+ },
+ {
+  "cohort": "cptac_uterus",
+  "source": "CPTAC",
+  "family": "extent",
+  "task": "stage I-II / III-IV",
+  "n": 232,
+  "classes": {
+   "I-II": 186,
+   "III-IV": 46
+  },
+  "ok": true,
+  "seen_before": "patients used in the mutation test",
+  "omics": "mRNA, methylation, miRNA",
+  "platform": ""
+ },
+ {
+  "cohort": "cptac_stomach",
+  "source": "CPTAC",
+  "family": "extent",
+  "task": "stage I-II / III-IV",
+  "n": 150,
+  "classes": {
+   "III-IV": 94,
+   "I-II": 56
+  },
+  "ok": true,
+  "seen_before": "patients used in the mutation test",
+  "omics": "mRNA, methylation, miRNA",
+  "platform": ""
+ },
+ {
+  "cohort": "cptac_pancreas",
+  "source": "CPTAC",
+  "family": "extent",
+  "task": "stage I-II / III-IV",
+  "n": 136,
+  "classes": {
+   "I-II": 94,
+   "III-IV": 42
+  },
+  "ok": true,
+  "seen_before": "patients used in the mutation test",
+  "omics": "mRNA, methylation, miRNA",
+  "platform": ""
+ },
+ {
+  "cohort": "cptac_bronchus_adeno",
+  "source": "CPTAC",
+  "family": "extent",
+  "task": "stage I-II / III-IV",
+  "n": 224,
+  "classes": {
+   "I-II": 170,
+   "III-IV": 54
+  },
+  "ok": true,
+  "seen_before": "patients used in the mutation test",
+  "omics": "mRNA, methylation, miRNA",
+  "platform": ""
+ },
+ {
+  "cohort": "cptac_bronchus_squam",
+  "source": "CPTAC",
+  "family": "extent",
+  "task": "stage I-II / III-IV",
+  "n": 105,
+  "classes": {
+   "I-II": 82,
+   "III-IV": 23
+  },
+  "ok": true,
+  "seen_before": "patients used in the mutation test",
+  "omics": "mRNA, methylation, miRNA",
+  "platform": ""
+ }
+]

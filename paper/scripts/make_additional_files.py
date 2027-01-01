@@ -26,6 +26,8 @@ rows.insert(i, ['v213', 'Three early biology checks (glioma, CPTAC-3 endometrial
 i = next(k for k, x in enumerate(rows) if x[0] == 'v223') + 1
 rows[i:i] = [pilot('v225', 'Pilot of a protein layer test in CPTAC cohorts, 48 tasks', 'K1, K2, K4', 'E73, E74, E75, E76', ', main test not run, no claim'),
              pilot('v227', 'Pilot of the planted-signal test, 8 labels', 'K1, K2', 'E88, E89, E90, E91, E92', ', design changed before the main test (v228), no claim')]
+PL = (R / 'docs/PLAN_v231_clinical_test.sha256').read_text().split()[0]
+rows.append(['v231', 'Clinical-label equivalence test, 20 tasks in 14 cohorts', 'Equivalent. 11 of 15 secondary readings equivalent, 2 not shown (grade alone, neuroblastoma stage), 2 with labels too weak to compare (extent, CPTAC stage)', 'none', 'RESULT_v231_clinical.md', f'plan sha256 {PL}; plan commit 9b1aac2, stop rules aad30b6, result 8207a1c, secondary result 2e97b06'])
 with open(OUT / 'Additional_file_1.csv', 'w', newline='') as f: csv.writer(f).writerows(rows)
 
 # Additional file 4: task and score tables
@@ -74,6 +76,7 @@ for group, ids in [('earlier transfer check', V20['T3']), ('mRNA-only tier', V20
     for k in ids: other.append([group, k, V20['S3'][k]['cohort'] if group == 'mRNA-only tier' else 'cptac3_' + k.split('_')[1], LAB[k], C20[k]['n'], cls(C20[k]['final'])])
 tasks_other = pd.DataFrame(other, columns=['group', 'task', 'cohort or cancer', 'label', 'patients', 'class sizes'])
 SL = pd.concat([pd.read_csv(R / 'docs/v229/outside.csv'), pd.read_csv(R / 'docs/v229/tcga.csv')]).rename(columns={'set': 'task_set', 'K': 'classes', 'circular': 'label_defined_on_an_input_omic'})
+CT = pd.read_csv(R / 'docs/v231/task_table_v231.csv').drop(columns='task'); CR = pd.read_csv(N / 'clinical_readings.csv')
 SL['task_set'] = SL.task_set.map({'v222': 'outside equivalence test', 'v220': 'earlier transfer check', 'tcga': 'TCGA'})
 sheets = [
     ('tasks', 'TCGA benchmark tasks', tasks),
@@ -89,6 +92,8 @@ sheets = [
     ('outside_scores', 'Outside equivalence test: scores per task and row with 95% patient-bootstrap intervals', outside),
     ('outside_ratio', 'Outside equivalence test: mRNA-only over late fusion per task with 95% intervals', pd.read_csv(R / 'figures/v222_outside/panel_a.csv')),
     ('same_learner', 'Macro-F1 per task of the same learner on gene expression alone and on all omics (outside and TCGA tasks; descriptive)', SL),
+    ('clinical_tasks', 'Clinical-label tasks: source, class sizes and mean scores of the four learners on gene expression alone and on all omics', CT),
+    ('clinical_readings', 'Clinical-label test: main reading and all secondary readings', CR),
 ]
 with pd.ExcelWriter(OUT / 'Additional_file_4.xlsx', engine='openpyxl') as w:
     pd.DataFrame([[n, t] for n, t, _ in sheets], columns=['sheet', 'content']).to_excel(w, sheet_name='index', index=False)
@@ -101,7 +106,7 @@ print({n: len(df) for n, _, df in sheets}, 'ledger rows', len(rows) - 1)
 
 # Upload copies of the main figures, 170 mm wide, numbered as in the article
 W = 170 / 25.4 * 72
-for i, name in enumerate(['fig1', 'fig2', 'fig3', 'fig_frontier', 'fig4', 'fig5', 'fig6'], 1):
+for i, name in enumerate(['fig1', 'fig2', 'fig_clinical', 'fig3', 'fig_frontier', 'fig4', 'fig5', 'fig6'], 1):
     src = fitz.open(P / 'figures' / f'{name}.pdf'); r = src[0].rect; s = W / r.width
     doc = fitz.open(); pg = doc.new_page(width=W, height=r.height * s); pg.show_pdf_page(pg.rect, src, 0)
     doc.save(P / 'figures/upload' / f'Fig{i}.pdf', garbage=4, deflate=True)

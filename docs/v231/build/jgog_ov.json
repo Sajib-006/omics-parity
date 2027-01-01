@@ -1,0 +1,68 @@
+{
+ "cohort": "jgog_ov",
+ "patients_asked": 285,
+ "patients_found": 285,
+ "omics": {
+  "mrna": {
+   "file": "GSE263083_gene_tpm.txt.gz",
+   "platform": [
+    "GPL24676"
+   ],
+   "column_from": "GSM description P<number>",
+   "rows_in_source": 37508,
+   "rows_without_gene_name": 0,
+   "rows_after_name_average": 37508,
+   "range_before_log": [
+    0.0,
+    109126.1796875
+   ],
+   "log2_applied": true,
+   "features_before_rules": 37508,
+   "dropped_missing_over_20pct": 0,
+   "dropped_one_value": 3910,
+   "features_after_rules": 33598,
+   "value_range": [
+    0.0,
+    16.73565101623535
+   ],
+   "share_missing": 0.0,
+   "patients_all_missing": 0,
+   "sha256_X": "62cbecdd69a37cd5fcd2115a22566831120a227496555200f03a18450bd74806",
+   "sha256_f": "79f72356cb2c6ca3eec2c4c39c597132f82bcac2fe6b6cbfd927e2ead48b8367"
+  },
+  "meth": {
+   "file": "GSE263434_Matrix_processed_normalized_beta_values.txt.gz",
+   "platform": [
+    "GPL21145"
+   ],
+   "rows_in_source": 865918,
+   "range_source": [
+    0.0,
+    0.9958000183105469
+   ],
+   "features_before_rules": 865918,
+   "dropped_missing_over_20pct": 721,
+   "dropped_one_value": 0,
+   "features_after_rules": 865197,
+   "value_range": [
+    0.0,
+    0.9958000183105469
+   ],
+   "share_missing": 0.003436195415509162,
+   "patients_all_missing": 0,
+   "sha256_X": "286a4adf0592bf59d5cba631caac4766102a868de0017634685763e4ad7e3598",
+   "sha256_f": "cef0af21e0e6d0f1e9040555dc384a583f9cbb0b08cb3ac1544cfd4996050bbc"
+  }
+ },
+ "labels_sha256": "2c8edd21eba9197fbfb0e581747d7422b968a3b651bcfc6b157f78ef66e66b06",
+ "meta_files_sha256": {
+  "GPL10558.txt": "d6778933fa5b2d924bc5ab23ad0936f925509fb9da1c64cc3f2830662e18395e",
+  "GPL14550.txt": "4f1655c3c43a5cca1d2e4d36541a77f3e29fcd81c7b8eacd6580de7fa4bc8967",
+  "GPL16876.txt": "68d8fbec1f69291f4f8ab6523cea02d63dd85fd6466ccd64b4c2f26c3a263ffa",
+  "GSE183647.txt": "e81edb539de557a906e9ce6ddd8775a5e634e215dae35d8b85cb44a4ec217da7",
+  "GSE183653.txt": "0c962f5302da967ebca6bfefc65d7c44c7a25c149fa7d9c3214bee396f9f0ed0",
+  "GSE189672.txt": "2167f6f8bff27eef46a38dfd8ce9bcba54c7a7b9927f85135415336703837564"
+ },
+ "host": "tc054",
+ "seconds": 34
+}

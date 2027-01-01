@@ -1,3 +1,19 @@
+7871eaa  2026-12-31T11:18:04-05:00  v231 table of clinical-label tasks with class sizes and scores
+2e97b06  2026-12-31T11:10:30-05:00  v231 secondary readings scored once, second code agrees
+f002c42  2026-12-31T07:50:58-05:00  v231 secondary cohorts: METABRIC, six CPTAC stage tasks, CBTN methylation class; built, not scored
+b234f83  2026-12-31T07:12:45-05:00  v231 scorer for the secondary readings with one Holm correction, before their scores
+7c13adb  2026-12-31T07:11:26-05:00  v231 addendum 3: scoring rules for the remaining secondary readings, before their scores
+7099eb3  2026-12-31T06:34:47-05:00  v231 secondary: expression plus methylation only, for the tasks with miRNA
+8207a1c  2026-12-31T06:33:07-05:00  v231 result: expression alone equivalent to all omics on 20 clinical label tasks, scored once
+11c37fd  2026-12-30T20:16:33-05:00  v231 second scorer, separate code, matches on planted labels; no real label scored yet
+aad30b6  2026-12-30T20:15:14-05:00  v231 stop rules K0 to K3 all pass on planted and shuffled labels, before any real label is fit
+a4885b9  2026-12-30T18:50:09-05:00  v231 build, planted labels, fit code, checks and addendum 2, before any fit used for a decision
+8be683c  2026-12-30T18:12:26-05:00  v231 scoring script and tests, before any fit
+7628b05  2026-12-30T18:09:58-05:00  v231 patient label table: script and hash, all class counts match the plan
+1bb5237  2026-12-30T18:04:27-05:00  v231 addendum 1: build rules, file list and download script, before any data value is read
+9b1aac2  2026-12-30T17:59:52-05:00  v231 plan frozen before any data value is read
+9d8c745  2026-12-30T17:56:07-05:00  v231 draft plan for the clinical-label test, power simulation and label checks (nothing fit or scored)
+0d44123  2026-12-30T17:43:10-05:00  v231 clinical label counts, second round (labels only)
 322f645  2026-12-30T17:07:59-05:00  v229 result: three rounded table values corrected
 ec2ee8a  2026-12-29T22:13:54-05:00  v229 result: same learner with and without the extra omics
 b0b85d7  2026-12-29T20:00:51-05:00  v229 addendum 1: elastic net drift explained before scoring

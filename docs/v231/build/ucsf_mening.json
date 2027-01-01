@@ -1,0 +1,69 @@
+{
+ "cohort": "ucsf_mening",
+ "patients_asked": 185,
+ "patients_found": 185,
+ "omics": {
+  "mrna": {
+   "file": "GSE183653_meningioma_tpm.csv.gz",
+   "platform": [
+    "GPL20301"
+   ],
+   "column_from": "GSM description M<number>",
+   "rows_in_source": 58830,
+   "rows_without_gene_name": 0,
+   "rows_after_name_average": 58828,
+   "range_before_log": [
+    0.0,
+    107478.8515625
+   ],
+   "log2_applied": true,
+   "features_before_rules": 58828,
+   "dropped_missing_over_20pct": 0,
+   "dropped_one_value": 8819,
+   "features_after_rules": 50009,
+   "value_range": [
+    0.0,
+    16.713706970214844
+   ],
+   "share_missing": 0.0,
+   "patients_all_missing": 0,
+   "sha256_X": "b23627c6315cdc9e4f3440ea990730800aa9236990f102a66586fec89af01a14",
+   "sha256_f": "c53629b2ba40be3428c671e73f63e71d9f850bcfc0567c0c0764af2fa89257f3"
+  },
+  "meth": {
+   "file": "GSE183647_meningioma_betas.csv.gz",
+   "platform": [
+    "GPL21145"
+   ],
+   "column_from": "GSM description Sentrix id",
+   "rows_in_source": 865918,
+   "range_source": [
+    0.004722299985587597,
+    0.9941204190254211
+   ],
+   "features_before_rules": 865918,
+   "dropped_missing_over_20pct": 138278,
+   "dropped_one_value": 0,
+   "features_after_rules": 727640,
+   "value_range": [
+    0.004722299985587597,
+    0.9941204190254211
+   ],
+   "share_missing": 0.005982925919707845,
+   "patients_all_missing": 0,
+   "sha256_X": "73737cccc1c1abab3b8f65a1153fcdf1734e08ebf3c2c6d80af4a0cafc909d22",
+   "sha256_f": "afbf9313030ffa438a69ba438aac2247a7a73b176552ab96db0b23aeb08ec34a"
+  }
+ },
+ "labels_sha256": "2c8edd21eba9197fbfb0e581747d7422b968a3b651bcfc6b157f78ef66e66b06",
+ "meta_files_sha256": {
+  "GPL10558.txt": "d6778933fa5b2d924bc5ab23ad0936f925509fb9da1c64cc3f2830662e18395e",
+  "GPL14550.txt": "4f1655c3c43a5cca1d2e4d36541a77f3e29fcd81c7b8eacd6580de7fa4bc8967",
+  "GPL16876.txt": "68d8fbec1f69291f4f8ab6523cea02d63dd85fd6466ccd64b4c2f26c3a263ffa",
+  "GSE183647.txt": "e81edb539de557a906e9ce6ddd8775a5e634e215dae35d8b85cb44a4ec217da7",
+  "GSE183653.txt": "0c962f5302da967ebca6bfefc65d7c44c7a25c149fa7d9c3214bee396f9f0ed0",
+  "GSE189672.txt": "2167f6f8bff27eef46a38dfd8ce9bcba54c7a7b9927f85135415336703837564"
+ },
+ "host": "tc091",
+ "seconds": 99
+}

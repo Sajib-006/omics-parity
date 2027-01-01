@@ -1,0 +1,89 @@
+{
+ "cohort": "cptac_kidney",
+ "patients_asked": 242,
+ "patients_found": 242,
+ "omics": {
+  "mrna": {
+   "file": "GDC STAR counts, tpm_unstranded",
+   "platform": [
+    "RNA-seq"
+   ],
+   "range_before_log": [
+    0.0,
+    478507.4375
+   ],
+   "log2_applied": true,
+   "rows_in_source": 60660,
+   "rows_without_gene_name": 0,
+   "rows_after_name_average": 59427,
+   "patients_with_rna_and_meth_from_same_sample": 242,
+   "features_before_rules": 59427,
+   "dropped_missing_over_20pct": 0,
+   "dropped_one_value": 3022,
+   "features_after_rules": 56405,
+   "value_range": [
+    0.0,
+    18.86818504333496
+   ],
+   "share_missing": 0.0,
+   "patients_all_missing": 0,
+   "sha256_X": "4ab96bb295af0ff13bbc00e609fa48d4db4bc93363cf016179244f350ba52eb3",
+   "sha256_f": "b8921dfc9f0a9772925b4a6ed22f8b3c568eb99a865269b34ff4b8e8b428be6e"
+  },
+  "meth": {
+   "file": "GDC SeSAMe beta values",
+   "platform": [
+    "EPIC"
+   ],
+   "array_types": {
+    "EPIC": 242
+   },
+   "manifest_platform": {
+    "Illumina Methylation Epic": 242
+   },
+   "rows_in_source": 866553,
+   "probes_on_every_array": 866553,
+   "files_with_probe_suffixes": 0,
+   "features_before_rules": 866553,
+   "dropped_missing_over_20pct": 178166,
+   "dropped_one_value": 0,
+   "features_after_rules": 688387,
+   "value_range": [
+    0.0008704380597919226,
+    0.9976398944854736
+   ],
+   "share_missing": 0.02804043881380533,
+   "patients_all_missing": 0,
+   "sha256_X": "e7658a6a20ca7981b8489695ce20107a67969819572e884c286ed2aaaa591b58",
+   "sha256_f": "8853435867ee2d3db265d06483959af3b82c6734c14c73a5c877a6cc0bd2d0c3"
+  },
+  "mirna": {
+   "file": "GDC miRNA, reads per million",
+   "platform": [
+    "miRNA-seq"
+   ],
+   "patients_with_mirna": 241,
+   "rows_in_source": 1881,
+   "range_before_log": [
+    0.0,
+    617086.875
+   ],
+   "log2_applied": true,
+   "features_before_rules": 1881,
+   "dropped_missing_over_20pct": 0,
+   "dropped_one_value": 325,
+   "features_after_rules": 1556,
+   "value_range": [
+    0.0,
+    19.235116958618164
+   ],
+   "share_missing": 0.004132231404958678,
+   "patients_all_missing": 1,
+   "sha256_X": "924ee73d73d859333867fceb714e2f548debd71982dca9483638a9b7b182f361",
+   "sha256_f": "2c3fbcf8f26be6ed02240ae03882f6179777f61227ef62018fbdef216bb2a63c"
+  }
+ },
+ "labels_sha256": "aebfaf0fe5f09fadfa060cc4e3bdd653ad78edd86584ed8465fecbc74006159c",
+ "host": "owl096",
+ "seconds": 198
+}

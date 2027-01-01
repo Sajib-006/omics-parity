@@ -1,0 +1,6 @@
+oslo_lung {'n': 121, 'xist': 1, 'ygenes': 4, 'rna_female': 66, 'meth_female': 66, 'disagree': 2, 'clear_disagree': 1, 'sheet_female': 66, 'rna_vs_sheet': 0, 'meth_vs_sheet': 2, 'both_wrong': 0}
+lund_lung {'n': 117, 'xist': 1, 'ygenes': 3, 'rna_female': 66, 'meth_female': 66, 'disagree': 2, 'clear_disagree': 0}
+baylor_mening {'n': 110, 'xist': 0, 'ygenes': 0, 'rna_female': 0, 'meth_female': 0, 'disagree': 0, 'clear_disagree': 0}
+berlin_nb {'n': 105, 'xist': 1, 'ygenes': 3, 'rna_female': 44, 'meth_female': 44, 'disagree': 0, 'clear_disagree': 0}
+ucsf_mening {'n': 185, 'xist': 1, 'ygenes': 4, 'rna_female': 109, 'meth_female': 116, 'disagree': 11, 'clear_disagree': 0}
+target_wt {'n': 122, 'xist': 1, 'ygenes': 4, 'rna_female': 69, 'meth_female': 67, 'disagree': 2, 'clear_disagree': 0}

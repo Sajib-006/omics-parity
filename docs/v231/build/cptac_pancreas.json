@@ -1,0 +1,89 @@
+{
+ "cohort": "cptac_pancreas",
+ "patients_asked": 136,
+ "patients_found": 136,
+ "omics": {
+  "mrna": {
+   "file": "GDC STAR counts, tpm_unstranded",
+   "platform": [
+    "RNA-seq"
+   ],
+   "range_before_log": [
+    0.0,
+    454508.25
+   ],
+   "log2_applied": true,
+   "rows_in_source": 60660,
+   "rows_without_gene_name": 0,
+   "rows_after_name_average": 59427,
+   "patients_with_rna_and_meth_from_same_sample": 136,
+   "features_before_rules": 59427,
+   "dropped_missing_over_20pct": 0,
+   "dropped_one_value": 3492,
+   "features_after_rules": 55935,
+   "value_range": [
+    0.0,
+    18.7939510345459
+   ],
+   "share_missing": 0.0,
+   "patients_all_missing": 0,
+   "sha256_X": "88e0cde4288bf678c862a475f28031150c77e34266bac407f91af755c8a73473",
+   "sha256_f": "b30ffe653db127593c4fa7cf38ff8cb634933ebbd2a535f0ae27d81976c02cef"
+  },
+  "meth": {
+   "file": "GDC SeSAMe beta values",
+   "platform": [
+    "EPIC"
+   ],
+   "array_types": {
+    "EPIC": 136
+   },
+   "manifest_platform": {
+    "Illumina Methylation Epic": 136
+   },
+   "rows_in_source": 866553,
+   "probes_on_every_array": 866553,
+   "files_with_probe_suffixes": 0,
+   "features_before_rules": 866553,
+   "dropped_missing_over_20pct": 265482,
+   "dropped_one_value": 0,
+   "features_after_rules": 601071,
+   "value_range": [
+    0.0004974695038981736,
+    0.9995665550231934
+   ],
+   "share_missing": 0.14043854513810494,
+   "patients_all_missing": 0,
+   "sha256_X": "c5e079beceb6fec33ea9dbc59530d4d478da2458a5f7438cf75fce015df0e41a",
+   "sha256_f": "fcd23f5127d1f49e1b40ecb004a18beb64976af1af67ae8a537188a7839f41dc"
+  },
+  "mirna": {
+   "file": "GDC miRNA, reads per million",
+   "platform": [
+    "miRNA-seq"
+   ],
+   "patients_with_mirna": 136,
+   "rows_in_source": 1881,
+   "range_before_log": [
+    0.0,
+    495404.90625
+   ],
+   "log2_applied": true,
+   "features_before_rules": 1881,
+   "dropped_missing_over_20pct": 0,
+   "dropped_one_value": 386,
+   "features_after_rules": 1495,
+   "value_range": [
+    0.0,
+    18.918251037597656
+   ],
+   "share_missing": 0.0,
+   "patients_all_missing": 0,
+   "sha256_X": "fd8a5ff0ca7022d074a280ab81feda90f2a52f80f5e841a2e261c7674583f2e9",
+   "sha256_f": "aafb9dd8397b2c4f09ef32200743a0043685e38cb0a65dde1dd81735532ae56f"
+  }
+ },
+ "labels_sha256": "aebfaf0fe5f09fadfa060cc4e3bdd653ad78edd86584ed8465fecbc74006159c",
+ "host": "owl096",
+ "seconds": 113
+}

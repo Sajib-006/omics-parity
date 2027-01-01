@@ -1,0 +1,72 @@
+{
+ "cohort": {
+  "n": 121,
+  "genes": 5000,
+  "probes": 5000,
+  "ridge_penalty": 10000.0,
+  "mean_oof_r2": 0.11338441073894501,
+  "median_oof_r2": 0.09750285744667053
+ },
+ "labels": [
+  {
+   "n": 121,
+   "sha256_task": "eed3e1758521fb7261f978a2eab68712e8d9844bd3d6b42b972bbd3984927ed9",
+   "sha256_folds": "af154cf0b59aa78d70b97f82915c3a8e404fe2c452d83181b9464c6f185b6ba4",
+   "name": "oslo_cervix__u000_dense",
+   "cohort": "oslo_cervix",
+   "u": 0.0,
+   "kind": "dense",
+   "index": 24,
+   "seed": 231024,
+   "share_positive": 0.2975206611570248,
+   "corr_zM_zR": -1.960391885007559e-17,
+   "corr_y_zM": 0.5530595141704953,
+   "corr_y_zR": 0.07115464868855495
+  },
+  {
+   "n": 121,
+   "sha256_task": "e93f3f3cbc31d33980b6bd932daccfb5b58ea57455933093cc03079233ca56ab",
+   "sha256_folds": "247ea93316bb9d25f284131c852eb004b0d66097c13ebb1b480251d9f597a057",
+   "name": "oslo_cervix__u000_sparse",
+   "cohort": "oslo_cervix",
+   "u": 0.0,
+   "kind": "sparse",
+   "index": 25,
+   "seed": 231025,
+   "share_positive": 0.2975206611570248,
+   "corr_zM_zR": -3.146351342747122e-17,
+   "corr_y_zM": 0.6400559201554904,
+   "corr_y_zR": -0.039803781448959276
+  },
+  {
+   "n": 121,
+   "sha256_task": "4c132991d16879f4cb45e5c4aa7b36c3c3e90f42192c8b32efc5389076b73837",
+   "sha256_folds": "99b5e4198f72eb501084e79f42854572d5a5f4b092707a4fd72ebc54968b75af",
+   "name": "oslo_cervix__u1000_dense",
+   "cohort": "oslo_cervix",
+   "u": 1.0,
+   "kind": "dense",
+   "index": 40,
+   "seed": 231040,
+   "share_positive": 0.2975206611570248,
+   "corr_zM_zR": -1.2615378475881122e-17,
+   "corr_y_zM": 0.12891054023815351,
+   "corr_y_zR": 0.7144829811871044
+  },
+  {
+   "n": 121,
+   "sha256_task": "26b5661da4c858ae7cb894450bdf9b33d0ef76acd236ca8174d94bffcc226749",
+   "sha256_folds": "b7fce0fc445212056045fdbc2dcaa48ca34fe59b8157112e8235242748bca9ea",
+   "name": "oslo_cervix__u500_dense",
+   "cohort": "oslo_cervix",
+   "u": 0.5,
+   "kind": "dense",
+   "index": 54,
+   "seed": 231054,
+   "share_positive": 0.2975206611570248,
+   "corr_zM_zR": -2.1248505559951517e-18,
+   "corr_y_zM": 0.415108920240319,
+   "corr_y_zR": 0.5133304982708414
+  }
+ ]
+}

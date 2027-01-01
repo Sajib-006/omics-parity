@@ -1,0 +1,72 @@
+{
+ "cohort": "oslo_lung",
+ "patients_asked": 121,
+ "patients_found": 121,
+ "omics": {
+  "mrna": {
+   "file": "GSE66863_series_matrix.txt.gz",
+   "platform": [
+    "GPL14550"
+   ],
+   "range_all_rows": [
+    -11.28783893585205,
+    18.278850555419922
+   ],
+   "gene_names_from": "GPL14550 GENE_SYMBOL",
+   "rows_in_source": 42545,
+   "rows_without_gene_name": 12109,
+   "rows_after_name_average": 22070,
+   "range_before_log": [
+    -11.28783893585205,
+    18.278850555419922
+   ],
+   "log2_applied": false,
+   "features_before_rules": 22070,
+   "dropped_missing_over_20pct": 0,
+   "dropped_one_value": 0,
+   "features_after_rules": 22070,
+   "value_range": [
+    -11.28783893585205,
+    18.278850555419922
+   ],
+   "share_missing": 0.0,
+   "patients_all_missing": 0,
+   "sha256_X": "cf4e9e2a0f2e39a152ad8a0b37e4b34580255e3506d7c3592a3d488f8023a3c1",
+   "sha256_f": "801df512027dbf806698a4302e86fa72ebf52ac762ad27a9051d791faa3373a0"
+  },
+  "meth": {
+   "file": "GSE66836_series_matrix.txt.gz",
+   "platform": [
+    "GPL13534"
+   ],
+   "rows_in_source": 456946,
+   "range_source": [
+    0.0006593227735720575,
+    0.9968827366828918
+   ],
+   "features_before_rules": 456946,
+   "dropped_missing_over_20pct": 0,
+   "dropped_one_value": 0,
+   "features_after_rules": 456946,
+   "value_range": [
+    0.0006593227735720575,
+    0.9968827366828918
+   ],
+   "share_missing": 0.0,
+   "patients_all_missing": 0,
+   "sha256_X": "521e062c48df619d52ba6e2670f371d0b45dabb68a1156c2f96d9fd2e7af6467",
+   "sha256_f": "4d0fb5ac86d3806bb1df4dda0c65f2deb9d0ff2b17bdce910e729102b41d6c43"
+  }
+ },
+ "labels_sha256": "2c8edd21eba9197fbfb0e581747d7422b968a3b651bcfc6b157f78ef66e66b06",
+ "meta_files_sha256": {
+  "GPL10558.txt": "d6778933fa5b2d924bc5ab23ad0936f925509fb9da1c64cc3f2830662e18395e",
+  "GPL14550.txt": "4f1655c3c43a5cca1d2e4d36541a77f3e29fcd81c7b8eacd6580de7fa4bc8967",
+  "GPL16876.txt": "68d8fbec1f69291f4f8ab6523cea02d63dd85fd6466ccd64b4c2f26c3a263ffa",
+  "GSE183647.txt": "e81edb539de557a906e9ce6ddd8775a5e634e215dae35d8b85cb44a4ec217da7",
+  "GSE183653.txt": "0c962f5302da967ebca6bfefc65d7c44c7a25c149fa7d9c3214bee396f9f0ed0",
+  "GSE189672.txt": "2167f6f8bff27eef46a38dfd8ce9bcba54c7a7b9927f85135415336703837564"
+ },
+ "host": "tc054",
+ "seconds": 20
+}

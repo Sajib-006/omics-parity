@@ -425,6 +425,47 @@ _m9 = _T9[_T9.task.isin(['m_hnsc_meth', 'm_lihc_meth', 'm_pcpg_meth', 'm_thca_me
 M.update(SlSkMin=g(min(q_['skill_ratio'] for q_ in _J9['outside30'].values()), 2), SlSkMax=g(max(q_['skill_ratio'] for q_ in _J9['outside30'].values()), 2), SlSkLow=g(min(q_['skill_ci90'][0] for q_ in _J9['outside30'].values()), 2), SlSkP=g(max(q_['p_skill90_holm'] for q_ in _J9['outside30'].values()), 3), SlMethLo=g(_m9.min(), 2), SlMethHi=g(_m9.max(), 2), SlMethN=word(len(_m9)))
 with open(OUT / 'same_learner_table.tex', 'w') as fh:
     fh.write(' \\\\\n'.join(f"{n_} & {g(_J9['outside30'][k]['f1_mrna'])} & {g(_J9['outside30'][k]['f1_all'])} & {g(_t9['outside30', k]['ratio'])} ({g(_t9['outside30', k]['lo'])} to {g(_t9['outside30', k]['hi'])}) & {pv(_J9['outside30'][k]['p_tost_holm'])} & {g(_J9['outside30'][k]['skill_ratio'], 2)} ({g(_J9['outside30'][k]['skill_ci90'][0], 2)} to {g(_J9['outside30'][k]['skill_ci90'][1], 2)}) & {g(_t9['outside10', k]['ratio'])} & {g(_t9['tcga41', k]['ratio'])} & {g(_t9['tcga_noncircular', k]['ratio'])}" for k, (_, n_, *_r) in _P9.items()))
+# clinical-label equivalence test (v231; docs/PLAN_v231_clinical_test.md and addenda 1 to 3)
+_C = json.load(open(R / 'docs/v231/scores_v231.json')); _D = json.load(open(R / 'docs/v231/scores_sec_v231.json')); _K = json.load(open(R / 'docs/v231/stop_rules.json')); _TT = pd.read_csv(R / 'docs/v231/task_table_v231.csv')
+def skill_read(d_, bar=0.85):
+    """Mean skill of each side, their ratio, its 90% interval from the one-sided cluster tests, and the guard p."""
+    from scipy.optimize import brentq
+    m_, a_, c_ = d_.skill_expression.values, d_.skill_all.values, d_.task.str.split('__').str[0].values
+    def tt(b): mu, se, df = cr2_mean(m_ - b * a_, c_); return mu / se, df
+    t_, df = tt(bar); q_ = stats.t.ppf(0.95, df); r_ = m_.mean() / a_.mean(); f_ = lambda b, s: s * tt(b)[0] - q_
+    ends = [brentq(f_, r_, next(x for x in r_ + s * np.arange(0.01, 20, 0.01) if -s * tt(x)[0] > q_), args=(-s,)) for s in (-1, 1)]
+    return dict(ratio=r_, lo=ends[0], hi=ends[1], p=stats.t.sf(t_, df), m=m_.mean(), a=a_.mean())
+_m = _TT[_TT.set == 'main']; _s = skill_read(_m); _t = tost(np.log(_m.f1_expression / _m.f1_all).values, _m.task.str.split('__').str[0].values); _c = _C['main']
+assert abs(_s['ratio'] - _c['skill']['ratio']) < 1e-9 and abs(_s['lo'] - _c['skill']['ci90'][0]) < 1e-6 and abs(_s['hi'] - _c['skill']['ci90'][1]) < 1e-6 and abs(_s['p'] - _c['skill']['p_guard']) < 1e-9
+assert abs(_t['ratio'] - _c['tost']['ratio']) < 1e-9 and abs(_t['hi'] - _c['tost']['ci90'][1]) < 1e-9 and _c['verdict'] == 'equivalent, strong tier' and all(_K[k]['pass'] for k in ('K0', 'K1', 'K2', 'K3'))
+_loo = [v['skill'] for v in _C['leave_one_cohort_out'].values()]; _w = _m[(_m.skill_expression + _m.skill_all) / 2 >= 0.10]; _ws = skill_read(_w); _fam = _m.family.value_counts(); _na = _C['without_aml']['skill']; _k2 = _K['K2']; _k5 = _K['K2_u500_described']
+M.update(ClBar=g(_c['skill']['bar'], 2), ClMirN=word(int(_m.omics.str.contains('miRNA').sum())), ClN=len(_m), ClCoh=_m.cohort.nunique(), ClSrc=_K['K0']['sources'], ClPat=f"{json.load(open(R / 'docs/v231/patients_v231.json'))['main_patients']:,}", ClTypeN=word(_fam['type']), ClGradeN=word(_fam['grade']), ClExtN=word(_fam['extent']),
+         ClSk=g(_s['ratio']), ClSkLo=g(_s['lo']), ClSkHi=g(_s['hi']), ClSkP=pv(_s['p']), ClF=g(_t['ratio']), ClFLo=g(_t['lo']), ClFHi=g(_t['hi']), ClFP=pv(_t['p']), ClM=g(_s['m']), ClA=g(_s['a']),
+         ClLooMin=g(min(x['ratio'] for x in _loo)), ClLooMax=g(max(x['ratio'] for x in _loo)), ClLooLow=g(min(x['ci90'][0] for x in _loo)), ClNa=g(_na['ratio']), ClNaLo=g(_na['ci90'][0]), ClNaHi=g(_na['ci90'][1]),
+         ClPl=g(_k2['ratio'], 2), ClPlHi=g(_k2['ci90'][1], 2), ClPlHalf=g(_k5['ratio'], 2), ClPlHalfLo=g(_k5['ci90'][0], 2), ClPlHalfHi=g(_k5['ci90'][1], 2), ClSd=g(_K['K1']['sd_at_120']), ClSdBar=g(_K['K1']['limit']),
+         ClShufM=g(_K['K3']['shuffled_skill']['mrna'], 3).replace('-', '$-$'), ClShufA=g(_K['K3']['shuffled_skill']['all'], 3).replace('-', '$-$'), ClWellN=len(_w), ClWell=g(_ws['ratio']), ClWellLo=g(_ws['lo']), ClWellHi=g(_ws['hi']))
+_RD = [('tuned_pick', 'Pk', 'Cross-validation pick'), ('l2_vs_late', 'Lt', 'L2 against late fusion'), ('enet', 'En', 'Elastic net'), ('xgb', 'Xg', 'XGBoost'), ('l2_joined', 'Lj', 'L2 on joined features'), ('bacc', 'Ba', 'Balanced accuracy'), ('auc', 'Au', 'AUROC'),
+       ('expr_meth_only', 'Em', 'Expression and methylation only'), ('family_type', 'Ty', 'Tumor type'), ('family_grade', 'Gr', 'Grade'), ('family_extent', 'Ex', 'Extent'), ('metabric', 'Mb', 'METABRIC'), ('nbl_stage', 'Nb', 'Neuroblastoma stage'), ('cptac_stage', 'Cs', 'CPTAC stage'), ('all_pooled', 'Po', 'All sets pooled')]
+_R = _D['readings']; assert set(_R) == {k for k, *_x in _RD}; _nt = {'metabric': 3, 'nbl_stage': 1, 'cptac_stage': 6, 'all_pooled': _D['pooled_n'][0]}
+_VD = {'equivalent': 'equivalent', 'not shown': 'not shown', 'labels too weak to compare': 'too weak'}
+for k, c_, n_ in _RD:
+    v = _R[k]; M.update({f'Cl{c_}': g(v['skill']['ratio']), f'Cl{c_}Lo': g(v['skill']['ci90'][0]), f'Cl{c_}Hi': g(v['skill']['ci90'][1]), f'Cl{c_}P': pv(v['p_holm']), f'Cl{c_}M': g(v['skill']['skill_mrna'], 2), f'Cl{c_}A': g(v['skill']['skill_all'], 2)})
+_ok = [k for k in _R if _R[k]['verdict'] == 'equivalent']; assert {k for k in _R if _R[k]['verdict'] == 'not shown'} == {'family_grade', 'nbl_stage'} and {k for k in _R if _R[k]['weak']} == {'family_extent', 'cptac_stage'}
+_TI = _TT.set_index('task'); _x = lambda t, c_: g(_TI.loc[t, c_])
+M.update(ClSecN=len(_R), ClSecPass=word(len(_ok)), ClSecPmax=pv(max(_R[k]['p_holm'] for k in _ok)), ClPoN=_D['pooled_n'][0], ClPoCoh=_D['pooled_n'][1], ClNbM=_x('target_nbl__extent', 'f1_expression'), ClNbA=_x('target_nbl__extent', 'f1_all'), ClErM=_x('metabric__receptor', 'f1_expression'), ClErA=_x('metabric__receptor', 'f1_all'),
+         ClPaM=_x('pbta_pa__methclass', 'f1_expression'), ClPaA=_x('pbta_pa__methclass', 'f1_all'), ClPaN=_TI.loc['pbta_pa__methclass', 'patients'], ClOvM=_x('jgog_ov__type', 'auroc_expression'), ClOvA=_x('jgog_ov__type', 'auroc_all'), ClMbPat=f"{json.load(open(R / 'docs/v231/build/metabric.json'))['patients_found']:,}")
+_line = lambda n_, nt_, s_, t_, p_, v_: f"{n_} & {nt_} & {g(s_['skill_mrna'])} & {g(s_['skill_all'])} & {g(s_['ratio'])} ({g(s_['ci90'][0])} to {g(s_['ci90'][1])}) & {g(t_['ratio'])} ({g(t_['ci90'][0])} to {g(t_['ci90'][1])}) & {p_} & {v_}"
+with open(OUT / 'clinical_readings_table.tex', 'w') as fh:
+    fh.write(' \\\\\n'.join([_line('\\textbf{Main reading}', len(_m), _c['skill'], _c['tost'], pv(max(_c['skill']['p_guard'], _c['tost']['p'])) + '*', 'equivalent') + ' \\\\\n\\midrule'] + [_line(n_, _nt.get(k, _R[k]['skill']['n_tasks']), _R[k]['skill'], _R[k]['tost'], pv(_R[k]['p_holm']), _VD[_R[k]['verdict']]) for k, _x2, n_ in _RD]).replace('\\midrule \\\\\n', '\\midrule\n'))
+_FO = {'type': 0, 'grade': 1, 'extent': 2, 'receptor': 3, 'methylation class': 4}; _SN = {'main': 'Main set', 'secondary': 'Secondary sets', 'described': 'Described only, no test'}
+with open(OUT / 'clinical_tasks_table.tex', 'w') as fh:
+    out_ = []
+    for s_ in _SN:
+        d_ = _TT[_TT.set == s_].assign(o=lambda z: z.family.map(_FO)).sort_values(['o', 'cohort'] if s_ == 'main' else ['cohort', 'o'])
+        out_.append(f"\\multicolumn{{8}}{{l}}{{\\emph{{{_SN[s_]}}}}}"); out_ += [f"{r.cohort} & {r.family} & {r.classes.replace('_', chr(92) + '_')} & {'3' if 'miRNA' in r.omics else '2'} & {g(r.f1_expression)} & {g(r.f1_all)} & {g(r.auroc_expression)} & {g(r.auroc_all)}" for r in d_.itertuples()]
+    fh.write(' \\\\\n'.join(out_))
+pd.DataFrame([dict(reading='Main reading', tasks=len(_m), skill_expression=_c['skill']['skill_mrna'], skill_all=_c['skill']['skill_all'], skill_ratio=_c['skill']['ratio'], skill_lo=_c['skill']['ci90'][0], skill_hi=_c['skill']['ci90'][1], f1_ratio=_c['tost']['ratio'], f1_lo=_c['tost']['ci90'][0], f1_hi=_c['tost']['ci90'][1], p_guard=_c['skill']['p_guard'], p_tost=_c['tost']['p'], p_holm=np.nan, verdict='equivalent')] +
+             [dict(reading=n_, tasks=_nt.get(k, _R[k]['skill']['n_tasks']), skill_expression=_R[k]['skill']['skill_mrna'], skill_all=_R[k]['skill']['skill_all'], skill_ratio=_R[k]['skill']['ratio'], skill_lo=_R[k]['skill']['ci90'][0], skill_hi=_R[k]['skill']['ci90'][1], f1_ratio=_R[k]['tost']['ratio'], f1_lo=_R[k]['tost']['ci90'][0], f1_hi=_R[k]['tost']['ci90'][1], p_guard=_R[k]['skill']['p_guard'], p_tost=_R[k]['tost']['p'], p_holm=_R[k]['p_holm'], verdict=_VD[_R[k]['verdict']]) for k, _x3, n_ in _RD]).to_csv(OUT / 'clinical_readings.csv', index=False)
 json.dump({'inner_cv_pick': M['VInner'], 'outside_p': M['VOutP'], 'rho_mr': M['RhoMR'], 'rho_rp': M['RhoRP'], 'rho_mp': M['RhoMP'], 'well_n': M['WellN'],
            'cohort_counts': pd.Series([S['S10'][t]['cohort'] for t in tasks]).value_counts().to_dict(), 'ten_n': int(M['TenN']), 'tier_n': int(M['TierN']), 'tier_coh': int(M['TierCoh']),
            'wd_tasks': int(M['TaskDes'])}, open(OUT / 'figure_numbers.json', 'w'), indent=1)
